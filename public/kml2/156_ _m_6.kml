@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document id="root_doc">
+<Schema name="alain_fortin_eec_fre_grade_m_to_6" id="alain_fortin_eec_fre_grade_m_to_6">
+	<SimpleField name="descriptio" type="string"></SimpleField>
+	<SimpleField name="timestamp" type="string"></SimpleField>
+	<SimpleField name="begin" type="string"></SimpleField>
+	<SimpleField name="end" type="string"></SimpleField>
+	<SimpleField name="altitudeMo" type="string"></SimpleField>
+	<SimpleField name="tessellate" type="float"></SimpleField>
+	<SimpleField name="extrude" type="float"></SimpleField>
+	<SimpleField name="visibility" type="float"></SimpleField>
+	<SimpleField name="drawOrder" type="float"></SimpleField>
+	<SimpleField name="icon" type="string"></SimpleField>
+	<SimpleField name="Id" type="float"></SimpleField>
+	<SimpleField name="layer" type="string"></SimpleField>
+	<SimpleField name="path" type="string"></SimpleField>
+</Schema>
+<Folder><name>alain_fortin_eec_fre_grade_m_to_6</name>
+  <Placemark>
+	<name>Alain_Fortin_EEC_Fre_Grade_M_to_6</name>
+	<Style><LineStyle><color>ff0000ff</color></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+	<ExtendedData><SchemaData schemaUrl="#alain_fortin_eec_fre_grade_m_to_6">
+		<SimpleData name="altitudeMo">clampToGround</SimpleData>
+		<SimpleData name="tessellate">1</SimpleData>
+		<SimpleData name="extrude">0</SimpleData>
+		<SimpleData name="visibility">-1</SimpleData>
+		<SimpleData name="drawOrder">0</SimpleData>
+		<SimpleData name="Id">0</SimpleData>
+		<SimpleData name="layer">Alain_Fortin_EEC_Fre_Grade_M_to_6 — Alain_Fortin_EEC_Fre_Grade_M_to_6.kml</SimpleData>
+		<SimpleData name="path">C:/QW/企业微信/0学区/0学区数据/0学区数据/20250113-1/Alain_Fortin_EEC_Fre_Grade_M_to_6.kml|layername=Alain_Fortin_EEC_Fre_Grade_M_to_6.kml|geometrytype=Polygon25D</SimpleData>
+	</SchemaData></ExtendedData>
+      <MultiGeometry><Polygon><outerBoundaryIs><LinearRing><coordinates>-75.4651359241688,45.4601705083729,0 -75.4657824558764,45.4614645035654,0 -75.4563419758602,45.4636813921594,0 -75.4560540640694,45.4620130022322,0 -75.4546268664059,45.4605895286188,0 -75.4544173695012,45.4595425637985,0 -75.453527007656,45.4579812643587,0 -75.4534353527602,45.4573016263915,0 -75.4500685722623,45.4571453693222,0 -75.4468544931093,45.4574121486859,0 -75.4296095014783,45.4263090521184,0 -75.4221679397281,45.4283129554228,0 -75.4126627889895,45.4306699406037,0 -75.4047539027675,45.4156942731508,0 -75.4148743933106,45.4146483163063,0 -75.4234055091624,45.414312563239,0 -75.4332994512095,45.4146692419916,0 -75.4390782680074,45.4154559789196,0 -75.4424040313701,45.4146839157458,0 -75.4349229737442,45.4005269174716,0 -75.4512951017058,45.3960943173918,0 -75.4701306618799,45.4303388639109,0 -75.482105967656,45.4506723755871,0 -75.4695886903981,45.4542638518941,0 -75.4672237206834,45.4542848087597,0 -75.4650306889567,45.4546584005603,0 -75.4661935559126,45.4568202972673,0 -75.46603834443,45.4572921522207,0 -75.465447243894,45.4595538741498,0 -75.4651359241688,45.4601705083729,0</coordinates></LinearRing></outerBoundaryIs></Polygon></MultiGeometry>
+  </Placemark>
+</Folder>
+</Document></kml>

@@ -1,0 +1,433 @@
+/* ========================================
+   单页房源展示页面美化样式
+   在不改变内容和格局的基础上提升视觉效果
+   ======================================== */
+
+// 颜色变量
+$primary-blue: #0061DF;
+$secondary-blue: #4A90E2;
+$accent-teal: #20B2AA;
+$text-dark: #2C3E50;
+$text-light: #6C757D;
+$background-light: #F8FAFE;
+$white: #FFFFFF;
+$border-light: #E8EEF5;
+$shadow-subtle: rgba(0, 97, 223, 0.08);
+$shadow-medium: rgba(0, 97, 223, 0.12);
+$shadow-strong: rgba(0, 97, 223, 0.16);
+
+// 单页房源容器整体美化
+.single-property-v3 {
+  background: linear-gradient(135deg, #F8FAFE 0%, #FFFFFF 100%);
+  min-height: 100vh;
+}
+
+// 主要卡片容器美化
+.ps-widget {
+  &.bgc-white {
+    background: $white !important;
+    border: 1px solid $border-light !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    
+    &:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 12px 40px $shadow-medium !important;
+      border-color: rgba($primary-blue, 0.2) !important;
+    }
+  }
+
+  &.bdrs12 {
+    border-radius: 16px !important;
+  }
+
+  &.default-box-shadow2 {
+    box-shadow: 0 8px 32px $shadow-subtle !important;
+  }
+
+  // 内边距优化
+  &.px10 { padding-left: 24px !important; padding-right: 24px !important; }
+  &.py30 { padding-top: 32px !important; padding-bottom: 32px !important; }
+  &.p30 { padding: 32px !important; }
+  
+  .px20 { padding-left: 24px !important; padding-right: 24px !important; }
+}
+
+// 标题美化
+.title {
+  &.fz17 {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: $text-dark !important;
+    margin-bottom: 24px !important;
+    position: relative !important;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, $primary-blue, $accent-teal);
+      border-radius: 2px;
+    }
+  }
+}
+
+// 房源头部美化
+.property-header {
+  background: linear-gradient(135deg, $white 0%, $background-light 100%);
+  border-radius: 20px;
+  padding: 32px;
+  margin-bottom: 32px;
+  box-shadow: 0 8px 32px $shadow-subtle;
+  border: 1px solid $border-light;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, $primary-blue, $accent-teal);
+  }
+  
+  h1, h2, h3 {
+    color: $text-dark !important;
+    font-weight: 700 !important;
+  }
+  
+  .price-info {
+    color: $primary-blue !important;
+    font-weight: 700 !important;
+    font-size: 28px !important;
+  }
+}
+
+// 图片画廊美化
+.property-gallery {
+  .gallery-item {
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    box-shadow: 0 8px 32px $shadow-subtle !important;
+    transition: all 0.3s ease !important;
+    
+    &:hover {
+      transform: scale(1.02) !important;
+      box-shadow: 0 16px 48px $shadow-medium !important;
+    }
+    
+    img {
+      transition: transform 0.3s ease !important;
+      
+      &:hover {
+        transform: scale(1.05) !important;
+      }
+    }
+  }
+}
+
+// 概览部分美化
+.overview-section {
+  .feature-item {
+    background: linear-gradient(135deg, $white 0%, $background-light 100%);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid $border-light;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px $shadow-subtle;
+      border-color: rgba($primary-blue, 0.3);
+    }
+    
+    .icon {
+      color: $primary-blue;
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+    
+    .value {
+      font-size: 24px;
+      font-weight: 700;
+      color: $text-dark;
+      margin-bottom: 4px;
+    }
+    
+    .label {
+      color: $text-light;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  }
+}
+
+// 房源详情表格美化
+.property-details-table {
+  table {
+    background: $white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px $shadow-subtle;
+    border: none !important;
+    
+    th {
+      background: linear-gradient(135deg, $primary-blue 0%, $secondary-blue 100%) !important;
+      color: $white !important;
+      font-weight: 600 !important;
+      padding: 16px !important;
+      border: none !important;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 14px;
+    }
+    
+    td {
+      padding: 16px !important;
+      border-bottom: 1px solid $border-light !important;
+      color: $text-dark !important;
+      font-weight: 500;
+      
+      &:first-child {
+        font-weight: 600;
+        color: $primary-blue;
+      }
+    }
+    
+    tr {
+      transition: background-color 0.2s ease;
+      
+      &:hover {
+        background-color: rgba($background-light, 0.8) !important;
+      }
+      
+      &:last-child td {
+        border-bottom: none !important;
+      }
+    }
+  }
+}
+
+// 可比房源卡片美化
+.comparable-property-card {
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: 0 8px 32px $shadow-subtle !important;
+  border: 1px solid $border-light !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  background: $white !important;
+  
+  &:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 16px 48px $shadow-medium !important;
+    border-color: rgba($primary-blue, 0.3) !important;
+  }
+  
+  .card-image {
+    position: relative;
+    overflow: hidden;
+    
+    img {
+      transition: transform 0.3s ease !important;
+    }
+    
+    &:hover img {
+      transform: scale(1.05) !important;
+    }
+    
+    .price-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: linear-gradient(135deg, $primary-blue 0%, $accent-teal 100%);
+      color: $white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba($primary-blue, 0.3);
+    }
+  }
+  
+  .card-content {
+    padding: 24px;
+    
+    h5 {
+      color: $text-dark !important;
+      font-weight: 700 !important;
+      margin-bottom: 12px !important;
+    }
+    
+    .property-meta {
+      display: flex;
+      gap: 16px;
+      margin-top: 16px;
+      
+      .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: $text-light;
+        font-size: 14px;
+        
+        .icon {
+          color: $primary-blue;
+        }
+      }
+    }
+  }
+}
+
+// 联系表单美化
+.contact-form {
+  background: linear-gradient(135deg, $white 0%, $background-light 100%);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 12px 40px $shadow-subtle;
+  border: 1px solid $border-light;
+  position: sticky;
+  top: 100px;
+  
+  h4 {
+    color: $text-dark !important;
+    font-weight: 700 !important;
+    margin-bottom: 24px !important;
+    text-align: center;
+  }
+  
+  .form-control {
+    border: 2px solid $border-light !important;
+    border-radius: 12px !important;
+    padding: 16px !important;
+    font-size: 16px !important;
+    transition: all 0.3s ease !important;
+    background: $white !important;
+    
+    &:focus {
+      border-color: $primary-blue !important;
+      box-shadow: 0 0 0 0.2rem rgba($primary-blue, 0.15) !important;
+      transform: translateY(-1px) !important;
+    }
+    
+    &::placeholder {
+      color: rgba($text-light, 0.7) !important;
+    }
+  }
+  
+  .btn {
+    background: linear-gradient(135deg, $primary-blue 0%, $accent-teal 100%) !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 16px 32px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    transition: all 0.3s ease !important;
+    width: 100% !important;
+    
+    &:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 8px 24px rgba($primary-blue, 0.3) !important;
+    }
+  }
+}
+
+// 地图容器美化
+.map-container {
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: 0 8px 32px $shadow-subtle !important;
+  border: 1px solid $border-light !important;
+  
+  .map-content {
+    height: 300px;
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 16px;
+      box-shadow: inset 0 0 0 1px rgba($primary-blue, 0.1);
+      pointer-events: none;
+    }
+  }
+}
+
+// 响应式优化
+@media (max-width: 768px) {
+  .ps-widget {
+    margin-bottom: 24px !important;
+    
+    &.p30 { padding: 24px !important; }
+    &.px10 { padding-left: 20px !important; padding-right: 20px !important; }
+    &.py30 { padding-top: 24px !important; padding-bottom: 24px !important; }
+  }
+  
+  .property-header {
+    padding: 24px !important;
+    margin-bottom: 24px !important;
+  }
+  
+  .contact-form {
+    padding: 24px !important;
+    position: static !important;
+  }
+  
+  .title.fz17 {
+    font-size: 18px !important;
+    margin-bottom: 20px !important;
+  }
+}
+
+// 动画增强
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ps-widget {
+  animation: fadeInUp 0.6s ease forwards;
+  
+  &:nth-child(1) { animation-delay: 0.1s; }
+  &:nth-child(2) { animation-delay: 0.2s; }
+  &:nth-child(3) { animation-delay: 0.3s; }
+  &:nth-child(4) { animation-delay: 0.4s; }
+  &:nth-child(5) { animation-delay: 0.5s; }
+}
+
+// 滚动条美化
+.ps-widget {
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: $background-light;
+    border-radius: 4px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, $primary-blue, $accent-teal);
+    border-radius: 4px;
+    
+    &:hover {
+      background: linear-gradient(135deg, $secondary-blue, $primary-blue);
+    }
+  }
+} 

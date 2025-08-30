@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document id="root_doc">
+<Schema name="au_coeur_d_ottawa_eec_fre_grade_m_to_6" id="au_coeur_d_ottawa_eec_fre_grade_m_to_6">
+	<SimpleField name="descriptio" type="string"></SimpleField>
+	<SimpleField name="timestamp" type="string"></SimpleField>
+	<SimpleField name="begin" type="string"></SimpleField>
+	<SimpleField name="end" type="string"></SimpleField>
+	<SimpleField name="altitudeMo" type="string"></SimpleField>
+	<SimpleField name="tessellate" type="int"></SimpleField>
+	<SimpleField name="extrude" type="int"></SimpleField>
+	<SimpleField name="visibility" type="int"></SimpleField>
+	<SimpleField name="drawOrder" type="int"></SimpleField>
+	<SimpleField name="icon" type="string"></SimpleField>
+</Schema>
+<Folder><name>au_coeur_d_ottawa_eec_fre_grade_m_to_6</name>
+  <Placemark>
+	<name>Au Coeur d'Ottawa CES: M-6 (8.1)</name>
+	<Style><LineStyle><color>ff0000ff</color></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+	<ExtendedData><SchemaData schemaUrl="#au_coeur_d_ottawa_eec_fre_grade_m_to_6">
+		<SimpleData name="tessellate">-1</SimpleData>
+		<SimpleData name="extrude">0</SimpleData>
+		<SimpleData name="visibility">-1</SimpleData>
+	</SchemaData></ExtendedData>
+      <MultiGeometry><Polygon><outerBoundaryIs><LinearRing><coordinates>-75.6992332,45.4270646,0 -75.6976024,45.4261535,0 -75.6954352,45.4249261,0 -75.6946305,45.424527,0 -75.6900815,45.4229909,0 -75.6852428,45.4208598,0 -75.6815413,45.4192859,0 -75.6807045,45.4189621,0 -75.6786767,45.41845,0 -75.6783441,45.4176969,0 -75.67637,45.4173881,0 -75.6742564,45.4161606,0 -75.6717137,45.4170191,0 -75.6696538,45.417245,0 -75.6663386,45.4168911,0 -75.6645361,45.416861,0 -75.6627229,45.4169513,0 -75.6620041,45.4166652,0 -75.6623045,45.4162133,0 -75.664579,45.4147748,0 -75.6689135,45.4141874,0 -75.6715099,45.4127715,0 -75.6730548,45.4106626,0 -75.6720678,45.4079661,0 -75.6686345,45.4041396,0 -75.6690637,45.4019701,0 -75.6702224,45.4003129,0 -75.6731836,45.396305,0 -75.6758014,45.3928997,0 -75.6773463,45.3903681,0 -75.6781188,45.3889516,0 -75.6797281,45.3878063,0 -75.6817022,45.3880323,0 -75.6842128,45.3880323,0 -75.6852428,45.3869172,0 -75.6850282,45.3850183,0 -75.6864229,45.3839332,0 -75.6886116,45.3831043,0 -75.6917444,45.3872336,0 -75.6945339,45.3906996,0 -75.6958643,45.3925832,0 -75.6961003,45.3940448,0 -75.7010571,45.3930051,0 -75.7024304,45.3951297,0 -75.7040826,45.3958831,0 -75.7059494,45.3950544,0 -75.707194,45.3968023,0 -75.7075587,45.3974351,0 -75.6997267,45.401021,0 -75.7012287,45.4037178,0 -75.7032243,45.4071225,0 -75.7033745,45.407484,0 -75.7042543,45.4090055,0 -75.7072583,45.4140368,0 -75.7086316,45.4163714,0 -75.7092462,45.4174921,0 -75.7096029,45.4179722,0 -75.7092324,45.4187663,0 -75.7108474,45.418955,0 -75.7118074,45.4196398,0 -75.7125798,45.4207092,0 -75.7134596,45.4222454,0 -75.7108847,45.4225466,0 -75.7071081,45.4233298,0 -75.7049624,45.423902,0 -75.7033101,45.4248358,0 -75.7021729,45.4262514,0 -75.6992332,45.4270646,0</coordinates></LinearRing></outerBoundaryIs></Polygon></MultiGeometry>
+  </Placemark>
+</Folder>
+</Document></kml>

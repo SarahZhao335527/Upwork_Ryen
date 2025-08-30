@@ -1,0 +1,256 @@
+// Bottom Navigation Styles
+.bottom-navigation {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 -2px 20px rgba(0, 0, 0, 0.1);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 0;
+  
+  // Hide by default (show only on small screens)
+  display: none;
+  
+  // 在中等屏幕尺寸下显示底部导航，避免header菜单折叠
+  @media (max-width: 1399px) {
+    display: block !important;
+  }
+
+  .bottom-nav-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 8px 16px;
+    max-width: 100%;
+    margin: 0 auto;
+    min-height: 60px;
+    
+    // 优化5个菜单项的布局
+    .bottom-nav-item {
+      flex: 1;
+      min-width: 0; // 允许flex项目收缩
+      max-width: none; // 移除最大宽度限制
+    }
+  }
+
+  .bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #666;
+    padding: 8px 8px; // 减少水平内边距以适应5个菜单
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    min-width: 0; // 允许收缩
+    flex: 1;
+    max-width: none; // 移除最大宽度限制
+
+    &:hover {
+      color: #007bff;
+      background: rgba(0, 123, 255, 0.05);
+      text-decoration: none;
+    }
+
+    &.active {
+      color: #007bff;
+      background: rgba(0, 123, 255, 0.1);
+      
+      .bottom-nav-icon {
+        transform: scale(1.1);
+      }
+    }
+
+    .bottom-nav-icon {
+      font-size: 18px; // 稍微减小图标大小
+      margin-bottom: 4px;
+      transition: transform 0.2s ease;
+    }
+
+    .bottom-nav-text {
+      font-size: 11px; // 减小字体大小以适应更多菜单
+      font-weight: 500;
+      text-align: center;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    // Special styling for auth section
+    &.bottom-nav-auth {
+      cursor: pointer;
+      
+      .bottom-nav-auth-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: inherit;
+        width: 100%;
+      }
+      
+      // Style for SignInButton
+      button {
+        background: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        color: inherit;
+        cursor: pointer;
+        width: 100%;
+        
+        .bottom-nav-auth-content {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          color: inherit;
+        }
+      }
+      
+      // Style for UserButton container
+      .cl-userButtonBox {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 4px;
+      }
+      
+      .cl-userButtonAvatarBox {
+        width: 18px !important; // 稍微减小头像大小
+        height: 18px !important;
+        font-size: 11px;
+      }
+    }
+  }
+}
+
+// Desktop menu responsive behavior
+.desktop-menu {
+  @media (max-width: 1399px) {
+    display: none !important;
+  }
+}
+
+// Hide mobile menu header completely since we're using bottom navigation
+.mobilie_header_nav .mobile-menu {
+  @media (max-width: 1399px) {
+    display: none !important;
+  }
+}
+
+// Hide original mobile bottom navigation to use unified BottomNavigation component
+.mobile_bottom_nav {
+  display: none !important;
+}
+
+// Add proper spacing for all sections that come after header
+.property-filtering-section,
+section.p-0.bgc-f7,
+section.p-0 {
+  // For large screens - account for header height
+  padding-top: 75px !important;
+  
+  @media (max-width: 1399px) {
+    // For small screens - account for header height only (no mobile menu)
+    padding-top: 75px !important;
+  }
+  
+  @media (max-width: 768px) {
+    // For mobile screens
+    padding-top: 65px !important;
+  }
+}
+
+// Add padding to body to account for bottom navigation
+@media (max-width: 1399px) {
+  body {
+    padding-bottom: 70px; // Space for bottom navigation
+  }
+}
+
+// Mobile responsive adjustments
+@media (max-width: 768px) {
+  .bottom-navigation {
+    .bottom-nav-container {
+      padding: 6px 8px; // 减少内边距
+      min-height: 55px;
+    }
+    
+    .bottom-nav-item {
+      padding: 6px 4px; // 进一步减少内边距
+      min-width: 0;
+      
+      .bottom-nav-icon {
+        font-size: 16px; // 减小图标大小
+      }
+      
+      .bottom-nav-text {
+        font-size: 10px; // 减小字体大小
+      }
+    }
+  }
+  
+  body {
+    padding-bottom: 65px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bottom-navigation {
+    .bottom-nav-container {
+      padding: 4px 6px; // 最小内边距
+      min-height: 50px;
+    }
+    
+    .bottom-nav-item {
+      padding: 4px 2px; // 最小内边距
+      min-width: 0;
+      
+      .bottom-nav-icon {
+        font-size: 14px; // 最小图标大小
+        margin-bottom: 2px;
+      }
+      
+      .bottom-nav-text {
+        font-size: 9px; // 最小字体大小
+        line-height: 1.1;
+      }
+    }
+  }
+  
+  body {
+    padding-bottom: 60px;
+  }
+}
+
+// 超小屏幕的特殊处理
+@media (max-width: 360px) {
+  .bottom-navigation {
+    .bottom-nav-container {
+      padding: 3px 4px;
+      min-height: 48px;
+    }
+    
+    .bottom-nav-item {
+      padding: 3px 1px;
+      
+      .bottom-nav-icon {
+        font-size: 13px;
+        margin-bottom: 1px;
+      }
+      
+      .bottom-nav-text {
+        font-size: 8px;
+        line-height: 1;
+      }
+    }
+  }
+  
+  body {
+    padding-bottom: 58px;
+  }
+} 

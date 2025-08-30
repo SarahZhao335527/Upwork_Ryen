@@ -1,0 +1,165 @@
+/* My Searches 页面样式 */
+
+.searchCard {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.searchCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+.mapPreview {
+  height: 220px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.mapPreview::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(33, 150, 243, 0.05) 0%, rgba(33, 150, 243, 0.1) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.searchBadge {
+  backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.7) !important;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  padding: 4px 8px;
+}
+
+.cardBody {
+  padding: 1.25rem;
+  min-height: 280px;
+}
+
+.searchTitle {
+  color: #0d6efd;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.searchSummary {
+  color: #6c757d;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.timeStamp {
+  color: #6c757d;
+  font-size: 0.8rem;
+}
+
+.emailAlertsSection {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 1rem;
+}
+
+.alertSelect {
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.actionButtons {
+  gap: 8px;
+}
+
+
+
+.deleteButton {
+  border: 1px solid #dc3545;
+  color: #dc3545;
+  background: transparent;
+  padding: 6px 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.deleteButton:hover {
+  background: #dc3545;
+  color: white;
+}
+
+.emptyState {
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.emptyStateIcon {
+  font-size: 4rem;
+  opacity: 0.3;
+  color: #6c757d;
+  margin-bottom: 1.5rem;
+}
+
+.pageHeader {
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border: 1px solid #e9ecef;
+  min-height: auto;
+  gap: 1rem;
+}
+
+.limitAlert {
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fff3cd 0%, #fef7e0 100%);
+  border-left: 4px solid #ffc107;
+}
+
+.loadingSpinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  background: #f8f9fa;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .pageHeader {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  
+  .cardBody {
+    padding: 1.25rem;
+  }
+  
+  .mapPreview {
+    height: 180px;
+  }
+}
+
+@media (max-width: 576px) {
+  .pageHeader {
+    padding: 1rem;
+  }
+  
+  .actionButtons {
+    flex-direction: column;
+  }
+  
+  .viewButton {
+    margin-bottom: 8px;
+  }
+}

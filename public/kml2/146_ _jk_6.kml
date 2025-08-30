@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document id="root_doc">
+<Schema name="ocsb_convent_glen_ces_eng_grade_k_to_6" id="ocsb_convent_glen_ces_eng_grade_k_to_6">
+	<SimpleField name="descriptio" type="string"></SimpleField>
+	<SimpleField name="timestamp" type="string"></SimpleField>
+	<SimpleField name="begin" type="string"></SimpleField>
+	<SimpleField name="end" type="string"></SimpleField>
+	<SimpleField name="altitudeMo" type="string"></SimpleField>
+	<SimpleField name="tessellate" type="int"></SimpleField>
+	<SimpleField name="extrude" type="int"></SimpleField>
+	<SimpleField name="visibility" type="int"></SimpleField>
+	<SimpleField name="drawOrder" type="int"></SimpleField>
+	<SimpleField name="icon" type="string"></SimpleField>
+</Schema>
+<Folder><name>ocsb_convent_glen_ces_eng_grade_k_to_6</name>
+  <Placemark>
+	<name>Convent Glen CES: k-6 (8.9)</name>
+	<Style><LineStyle><color>ff0000ff</color></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+	<ExtendedData><SchemaData schemaUrl="#ocsb_convent_glen_ces_eng_grade_k_to_6">
+		<SimpleData name="tessellate">-1</SimpleData>
+		<SimpleData name="extrude">0</SimpleData>
+		<SimpleData name="visibility">-1</SimpleData>
+	</SchemaData></ExtendedData>
+      <MultiGeometry><Polygon><outerBoundaryIs><LinearRing><coordinates>-75.577583,45.4566841,0 -75.5787417,45.457527,0 -75.5751368,45.472516,0 -75.5723043,45.4742615,0 -75.5568548,45.4809419,0 -75.547585,45.4852747,0 -75.5438085,45.4865684,0 -75.5419911,45.4872674,0 -75.5339874,45.4801064,0 -75.5318309,45.4772628,0 -75.5287624,45.4768641,0 -75.5282045,45.4759161,0 -75.5235672399112,45.4774900057224,0 -75.5205169051192,45.4780247188119,0 -75.5201610327268,45.4773117668983,0 -75.5177207648932,45.4749054875919,0 -75.5221437503416,45.4725169309642,0 -75.5232494967037,45.4716969553479,0 -75.5301890083555,45.4686130272059,0 -75.5399310150975,45.4642453258276,0 -75.5440553219309,45.4624090074698,0 -75.5472581734625,45.4616958580024,0 -75.5512490281487,45.4608935540688,0 -75.5541023621521,45.4659033094653,0 -75.577583,45.4566841,0</coordinates></LinearRing></outerBoundaryIs></Polygon></MultiGeometry>
+  </Placemark>
+</Folder>
+</Document></kml>

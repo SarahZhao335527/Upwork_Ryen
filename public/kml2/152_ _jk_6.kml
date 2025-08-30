@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document id="root_doc">
+<Schema name="ocsb_divine_infant_ces_eng_grade_k_to_6" id="ocsb_divine_infant_ces_eng_grade_k_to_6">
+	<SimpleField name="descriptio" type="string"></SimpleField>
+	<SimpleField name="timestamp" type="string"></SimpleField>
+	<SimpleField name="begin" type="string"></SimpleField>
+	<SimpleField name="end" type="string"></SimpleField>
+	<SimpleField name="altitudeMo" type="string"></SimpleField>
+	<SimpleField name="tessellate" type="int"></SimpleField>
+	<SimpleField name="extrude" type="int"></SimpleField>
+	<SimpleField name="visibility" type="int"></SimpleField>
+	<SimpleField name="drawOrder" type="int"></SimpleField>
+	<SimpleField name="icon" type="string"></SimpleField>
+</Schema>
+<Folder><name>ocsb_divine_infant_ces_eng_grade_k_to_6</name>
+  <Placemark>
+	<name>Divine infant CES: K-6(8.5)</name>
+	<Style><LineStyle><color>ff0000ff</color></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+	<ExtendedData><SchemaData schemaUrl="#ocsb_divine_infant_ces_eng_grade_k_to_6">
+		<SimpleData name="tessellate">-1</SimpleData>
+		<SimpleData name="extrude">0</SimpleData>
+		<SimpleData name="visibility">-1</SimpleData>
+	</SchemaData></ExtendedData>
+      <MultiGeometry><Polygon><outerBoundaryIs><LinearRing><coordinates>-75.524214,45.4773449,0 -75.5203087,45.4779618,0 -75.5201156,45.4771644,0 -75.5177123,45.4748773,0 -75.5210597,45.4730868,0 -75.5228622,45.4720034,0 -75.5303938,45.4685273,0 -75.5397708,45.4643738,0 -75.542453,45.4630946,0 -75.5439336,45.4624926,0 -75.5451782,45.4621013,0 -75.5491693,45.4613639,0 -75.550607,45.4610478,0 -75.553096,45.4661195,0 -75.5454357,45.4690089,0 -75.5376036,45.4721538,0 -75.5339773,45.4735231,0 -75.5282266,45.47575,0 -75.529042,45.4771945,0 -75.5334617633929,45.4803239272769,0 -75.5343768638305,45.4803863075946,0 -75.539729,45.4856776,0 -75.5412954,45.487054,0 -75.5397182,45.4876031,0 -75.5354267,45.4909652,0 -75.5244189,45.4943345,0 -75.5065232,45.4992378,0 -75.4967814,45.5051332,0 -75.4859668,45.5101859,0 -75.4778558,45.5088927,0 -75.4656458306159,45.514020400064,0 -75.4631547238691,45.5086942716864,0 -75.4588937874565,45.5038286177769,0 -75.4581057843019,45.5030447293923,0 -75.4560976472305,45.5029912820595,0 -75.4591235,45.5023222,0 -75.4615053,45.5012695,0 -75.4632219,45.4997204,0 -75.465947,45.496983,0 -75.4671916,45.4955391,0 -75.467964,45.4940651,0 -75.4689511,45.4933731,0 -75.4710754,45.4926662,0 -75.4727062,45.4920796,0 -75.473484555545,45.4913207328053,0 -75.4740795,45.4907859,0 -75.4748499,45.4902284,0 -75.4769313,45.4892506,0 -75.4777896,45.489025,0 -75.4798066,45.491868,0 -75.482403,45.4950568,0 -75.4937327,45.4898674,0 -75.5024016,45.485896,0 -75.5075943,45.4839704,0 -75.5173146,45.4801039,0 -75.524214,45.4773449,0</coordinates></LinearRing></outerBoundaryIs></Polygon></MultiGeometry>
+  </Placemark>
+</Folder>
+</Document></kml>

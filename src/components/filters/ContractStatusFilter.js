@@ -1,0 +1,25 @@
+import React from 'react';
+
+const ContractStatusFilter = ({ value, onChange, config }) => {
+  return (
+    <div className="contract-status-filter">
+      {config.options.map((option) => (
+        <label key={option.value} className="radio-label">
+          <input
+            type="radio"
+            name="contractStatus"
+            value={option.value}
+            checked={value === option.value}
+            onChange={() => onChange(option.value)}
+            className="radio-input"
+          />
+          <span className={`radio-text ${value === option.value ? 'selected' : ''}`}>
+            {option.label}
+          </span>
+        </label>
+      ))}
+    </div>
+  );
+};
+
+export default ContractStatusFilter; 

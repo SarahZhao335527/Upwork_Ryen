@@ -1,0 +1,32 @@
+services:
+  nextjs-app:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.local
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./public:/app/public
+      - ./src:/app/src
+    restart: unless-stopped
+    container_name: redahomes-nextjs-app
+
+  # 如果需要数据库，可以添加MySQL服务
+  # mysql:
+  #   image: mysql:8.0
+  #   environment:
+  #     MYSQL_ROOT_PASSWORD: your_root_password
+  #     MYSQL_DATABASE: your_database_name
+  #     MYSQL_USER: your_username
+  #     MYSQL_PASSWORD: your_password
+  #   ports:
+  #     - "3306:3306"
+  #   volumes:
+  #     - mysql_data:/var/lib/mysql
+  #   restart: unless-stopped
+  #   container_name: redahomes-mysql
+
+# volumes:
+#   mysql_data: 

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document id="root_doc">
+<Schema name="arc_en_ciel_eec_fre_grade_m_to_6" id="arc_en_ciel_eec_fre_grade_m_to_6">
+	<SimpleField name="descriptio" type="string"></SimpleField>
+	<SimpleField name="timestamp" type="string"></SimpleField>
+	<SimpleField name="begin" type="string"></SimpleField>
+	<SimpleField name="end" type="string"></SimpleField>
+	<SimpleField name="altitudeMo" type="string"></SimpleField>
+	<SimpleField name="tessellate" type="float"></SimpleField>
+	<SimpleField name="extrude" type="float"></SimpleField>
+	<SimpleField name="visibility" type="float"></SimpleField>
+	<SimpleField name="drawOrder" type="float"></SimpleField>
+	<SimpleField name="icon" type="string"></SimpleField>
+	<SimpleField name="Id" type="float"></SimpleField>
+	<SimpleField name="layer" type="string"></SimpleField>
+	<SimpleField name="path" type="string"></SimpleField>
+</Schema>
+<Folder><name>arc_en_ciel_eec_fre_grade_m_to_6</name>
+  <Placemark>
+	<name>Arc_en_ciel_EEC_Fre_Grade_M_to_6</name>
+	<Style><LineStyle><color>ff0000ff</color></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+	<ExtendedData><SchemaData schemaUrl="#arc_en_ciel_eec_fre_grade_m_to_6">
+		<SimpleData name="descriptio">&lt;html xmlns:fo=&quot;http://www.w3.org/1999/XSL/Format&quot; xmlns:msxsl=&quot;urn:schemas-microsoft-com:xslt&quot;&gt;
+
+&lt;head&gt;
+
+&lt;META http-equiv=&quot;Content-Type&quot; content=&quot;text/html&quot;&gt;
+
+&lt;meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=UTF-8&quot;&gt;
+
+&lt;/head&gt;
+
+&lt;body style=&quot;mar</SimpleData>
+		<SimpleData name="altitudeMo">clampToGround</SimpleData>
+		<SimpleData name="tessellate">-1</SimpleData>
+		<SimpleData name="extrude">0</SimpleData>
+		<SimpleData name="visibility">-1</SimpleData>
+		<SimpleData name="drawOrder">0</SimpleData>
+		<SimpleData name="Id">0</SimpleData>
+		<SimpleData name="layer">Arc_en_ciel_EEC_Fre_Grade_M_to_6 — temp_layer_Arc_en_ciel_EEC_Fre_Grade_M_to_6</SimpleData>
+		<SimpleData name="path">C:/QW/企业微信/0学区/0学区数据/0学区数据/20250113-1/Arc_en_ciel_EEC_Fre_Grade_M_to_6.kmz|layername=temp_layer_Arc_en_ciel_EEC_Fre_Grade_M_to_6|geometrytype=Polygon25D</SimpleData>
+	</SchemaData></ExtendedData>
+      <MultiGeometry><Polygon><outerBoundaryIs><LinearRing><coordinates>-75.446547252,45.4726349520001,0 -75.454406988,45.4705091500001,0 -75.4557656539999,45.4730037790001,0 -75.4583237209999,45.4752253560001,0 -75.460954246,45.4755049020001,0 -75.4576449311898,45.4797942093442,0 -75.454891897,45.4810599310001,0 -75.4501945649999,45.479692712,0 -75.437546122,45.4746806270001,0 -75.446547252,45.4726349520001,0</coordinates></LinearRing></outerBoundaryIs></Polygon><Polygon><outerBoundaryIs><LinearRing><coordinates>-75.4661553298868,45.4673590046774,0 -75.476591307512,45.464331809707,0 -75.4877556048869,45.4608445216773,0 -75.491710631,45.4676738280001,0 -75.486637096,45.468774947,0 -75.4829581389999,45.469496588,0 -75.480528411,45.4705882750001,0 -75.478510313,45.4725052310001,0 -75.4779283999999,45.4737960100001,0 -75.4782788799999,45.4754646180001,0 -75.478850503,45.4769238370001,0 -75.479682125,45.477811053,0 -75.478882657,45.4785058790001,0 -75.4792248699999,45.4791331850001,0 -75.4796224658525,45.4803955411979,0 -75.4792820333823,45.480767353866,0 -75.479131457482,45.4810381788328,0 -75.4794064499999,45.4815098990001,0 -75.4803098775712,45.4833148931817,0 -75.483388802,45.4882975590001,0 -75.478496292,45.488757095,0 -75.4774914895246,45.4877119963232,0 -75.4766829624079,45.4866425863316,0 -75.47494789,45.4836364140001,0 -75.4759366339999,45.4826153120001,0 -75.476247375,45.481724813,0 -75.476221054,45.4811818840001,0 -75.475767005,45.4810616680001,0 -75.4751051888441,45.4807489928042,0 -75.4745421659126,45.4802027484781,0 -75.4734467439999,45.477183622,0 -75.4720765279999,45.47457101,0 -75.469756470995,45.4746160634044,0 -75.469932349,45.474257235,0 -75.470177059,45.472620443,0 -75.469884892,45.4715891020001,0 -75.467794885,45.469716442,0 -75.4661553298868,45.4673590046774,0</coordinates></LinearRing></outerBoundaryIs></Polygon></MultiGeometry>
+  </Placemark>
+</Folder>
+</Document></kml>

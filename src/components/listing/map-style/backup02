@@ -1,0 +1,839 @@
+"use client";
+import {
+  GoogleMap,
+  Marker,
+  MarkerClusterer,
+  useLoadScript,
+  InfoWindow,
+  DrawingManager,
+  Polygon,
+} from "@react-google-maps/api";
+import { useMemo, useState, useEffect, useCallback, useRef } from "react";
+import { GOOGLE_MAPS_LIBRARIES } from '@/constants/googleMaps';
+
+import defaultListings from "@/data/listings";
+import Image from "next/image";
+import Link from "next/link";
+import MultiSelectDropdown from "@/components/common/MultiSelectDropdown";
+import { parseKML } from "@/utils/kmlParser";
+
+// 将 libraries 定义为组件外的常量，避免每次渲染时重新创建
+const libraries = ['places', 'drawing', 'geometry'];
+
+const option = {
+  zoomControl: true,
+  disableDefaultUI: true,
+  styles: [
+    {
+      featureType: "all",
+      elementType: "geometry.fill",
+      stylers: [
+        {
+          weight: "2.00",
+        },
+      ],
+    },
+    // ... 其他样式保持不变
+  ],
+  scrollwheel: true,
+};
+
+const containerStyle = {
+  width: "100%",
+  height: "100%",
+};
+
+// 学校图标配置
+const schoolIcons = {
+  Elementary: {
+    url: "https://maps.google.com/mapfiles/ms/icons/blue-dot.png",
+    scaledSize: { width: 32, height: 32 }
+  },
+  Secondary: {
+    url: "https://maps.google.com/mapfiles/ms/icons/red-dot.png",
+    scaledSize: { width: 32, height: 32 }
+  },
+  default: {
+    url: "https://maps.google.com/mapfiles/ms/icons/green-dot.png",
+    scaledSize: { width: 32, height: 32 }
+  }
+};
+
+export default function ListingMap1({ listingsData }) {
+  // 使用传入的数据，如果没有则使用默认数据
+  const listings = listingsData || defaultListings;
+  
+  const [getLocation, setLocation] = useState(null);
+  const [drawingMode, setDrawingMode] = useState(null);
+  const [drawnPolygon, setDrawnPolygon] = useState(null);
+  const [filteredListings, setFilteredListings] = useState([]);
+  const [isFiltering, setIsFiltering] = useState(false);
+  
+  // 学区相关状态
+  const [kmlFiles, setKmlFiles] = useState([]);
+  const [selectedKmlFiles, setSelectedKmlFiles] = useState([]);
+  const [showSchoolDistrict, setShowSchoolDistrict] = useState(false);
+  const [schoolDistrictPolygons, setSchoolDistrictPolygons] = useState([]);
+  const [pendingKmlFiles, setPendingKmlFiles] = useState([]);
+  const [isLoadingKml, setIsLoadingKml] = useState(false);
+  
+  // 学校相关状态
+  const [schools, setSchools] = useState([]);
+  const [showSchools, setShowSchools] = useState(false);
+  const [selectedSchool, setSelectedSchool] = useState(null);
+  const [schoolFilters, setSchoolFilters] = useState({
+    board: [],
+    category: [],
+    type: []
+  });
+  const [schoolFilterOptions, setSchoolFilterOptions] = useState({
+    board: [],
+    category: [],
+    type: []
+  });
+  const [isLoadingSchools, setIsLoadingSchools] = useState(false);
+  const [showSchoolFilters, setShowSchoolFilters] = useState(false);
+  
+  // 引用 Google Map 实例
+  const mapRef = useRef(null);
+  // 引用 DrawingManager 实例
+  const drawingManagerRef = useRef(null);
+
+  const { isLoaded, loadError } = useLoadScript({
+    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
+    libraries: GOOGLE_MAPS_LIBRARIES,
+  });
+  
+  // 地图中心位置
+  const center = useMemo(() => ({ lat: 43.6532, lng: -79.3832 }), []); // 多伦多
+  
+  // 处理地图加载
+  const handleMapLoad = useCallback((map) => {
+    mapRef.current = map;
+  }, []);
+  
+  // 处理绘图管理器加载
+  const handleDrawingManagerLoad = useCallback((drawingManager) => {
+    drawingManagerRef.current = drawingManager;
+  }, []);
+  
+  // 处理多边形绘制完成
+  const handlePolygonComplete = useCallback((polygon) => {
+    // 如果已经有一个多边形，先清除它
+    if (drawnPolygon) {
+      drawnPolygon.setMap(null);
+    }
+    
+    setDrawnPolygon(polygon);
+    setDrawingMode(null);
+    
+    if (drawingManagerRef.current) {
+      drawingManagerRef.current.setDrawingMode(null);
+    }
+    
+    // 过滤在多边形内的房源
+    const path = polygon.getPath().getArray();
+    const pathArray = path.map(point => ({
+      lat: point.lat(),
+      lng: point.lng()
+    }));
+    
+    const filtered = listings.filter(listing => {
+      if (!listing.lat || !listing.long) return false;
+      
+      const point = {
+        lat: Number(listing.lat),
+        lng: Number(listing.long)
+      };
+      
+      return isPointInPolygon(point, pathArray);
+    });
+    
+    setFilteredListings(filtered);
+    setIsFiltering(true);
+  }, [drawnPolygon, listings]);
+  
+  // 处理多边形点击
+  const handlePolygonClick = useCallback((polygon) => {
+    console.log('点击了多边形:', polygon);
+  }, []);
+  
+  // 获取学区文件列表
+  useEffect(() => {
+    const fetchKmlFiles = async () => {
+      try {
+        console.log('正在获取学区文件列表...');
+        const response = await fetch('/api/school-districts');
+        const data = await response.json();
+        console.log('获取到的学区文件列表:', data);
+        
+        if (data.files && Array.isArray(data.files)) {
+          setKmlFiles(data.files);
+        } else {
+          console.error('学区文件列表格式不正确:', data);
+        }
+      } catch (error) {
+        console.error('获取学区文件列表失败:', error);
+      }
+    };
+    
+    fetchKmlFiles();
+  }, []);
+  
+  // 获取学校数据
+  useEffect(() => {
+    const fetchSchools = async () => {
+      if (!showSchools) return;
+      
+      try {
+        setIsLoadingSchools(true);
+        console.log('正在获取学校数据...');
+        const response = await fetch('/api/schools');
+        
+        if (!response.ok) {
+          throw new Error(`获取学校数据失败: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        console.log('获取到的学校数据:', data);
+        
+        if (data.schools && Array.isArray(data.schools)) {
+          // 处理学校数据，确保每个学校都有经纬度
+          const processedSchools = data.schools.map(school => {
+            // 如果学校没有经纬度，尝试使用地理编码获取
+            if (!school.lat || !school.lng) {
+              // 这里可以添加地理编码逻辑，或者暂时跳过没有坐标的学校
+              return {
+                ...school,
+                hasCoordinates: false
+              };
+            }
+            return {
+              ...school,
+              hasCoordinates: true
+            };
+          });
+          
+          setSchools(processedSchools);
+          
+          // 提取过滤选项
+          const boardOptions = [...new Set(processedSchools.map(school => school.board))].filter(Boolean);
+          const categoryOptions = [...new Set(processedSchools.map(school => school.category))].filter(Boolean);
+          const typeOptions = [...new Set(processedSchools.map(school => school.type))].filter(Boolean);
+          
+          setSchoolFilterOptions({
+            board: boardOptions,
+            category: categoryOptions,
+            type: typeOptions
+          });
+        } else {
+          console.error('学校数据格式不正确:', data);
+        }
+      } catch (error) {
+        console.error('获取学校数据失败:', error);
+      } finally {
+        setIsLoadingSchools(false);
+      }
+    };
+    
+    fetchSchools();
+  }, [showSchools]);
+  
+  // 处理学校点击
+  const handleSchoolClick = useCallback((school) => {
+    setSelectedSchool(school);
+    setShowSchoolFilters(true);
+  }, []);
+  
+  // 关闭学校信息窗口
+  const closeSchoolInfoWindow = useCallback(() => {
+    setSelectedSchool(null);
+  }, []);
+  
+  // 处理学校过滤器变化
+  const handleSchoolFilterChange = useCallback((filterType, value) => {
+    setSchoolFilters(prev => {
+      // 如果值已经在数组中，则移除它
+      if (prev[filterType].includes(value)) {
+        return {
+          ...prev,
+          [filterType]: prev[filterType].filter(item => item !== value)
+        };
+      }
+      // 否则添加它
+      return {
+        ...prev,
+        [filterType]: [...prev[filterType], value]
+      };
+    });
+  }, []);
+  
+  // 清除学校过滤器
+  const clearSchoolFilters = useCallback(() => {
+    setSchoolFilters({
+      board: [],
+      category: [],
+      type: []
+    });
+  }, []);
+  
+  // 过滤学校
+  const filteredSchools = useMemo(() => {
+    if (!showSchools) return [];
+    
+    return schools.filter(school => {
+      // 只显示有坐标的学校
+      if (!school.hasCoordinates) return false;
+      
+      // 应用过滤器
+      const boardMatch = schoolFilters.board.length === 0 || 
+                         (school.board && schoolFilters.board.includes(school.board));
+      
+      const categoryMatch = schoolFilters.category.length === 0 || 
+                           (school.category && schoolFilters.category.includes(school.category));
+      
+      const typeMatch = schoolFilters.type.length === 0 || 
+                       (school.type && schoolFilters.type.includes(school.type));
+      
+      return boardMatch && categoryMatch && typeMatch;
+    });
+  }, [schools, showSchools, schoolFilters]);
+  
+  // 处理房源点击
+  const locationHandler = useCallback((item) => {
+    setLocation(item);
+  }, []);
+  
+  // 关闭房源信息窗口
+  const closeCardHandler = useCallback(() => {
+    setLocation(null);
+  }, []);
+  
+  // 清除绘制的多边形
+  const clearPolygon = useCallback(() => {
+    if (drawnPolygon) {
+      drawnPolygon.setMap(null);
+      setDrawnPolygon(null);
+    }
+    setIsFiltering(false);
+  }, [drawnPolygon]);
+  
+  // 确认显示学区边界
+  const handleConfirmShowDistricts = async () => {
+    if (!showSchoolDistrict) {
+      setShowSchoolDistrict(true);
+    }
+    
+    setIsLoadingKml(true);
+    setSelectedKmlFiles(pendingKmlFiles);
+    
+    try {
+      const polygons = [];
+      
+      for (const fileName of pendingKmlFiles) {
+        try {
+          console.log(`正在获取 KML 内容: ${fileName}`);
+          const response = await fetch(`/api/kml-content?file=${fileName}`);
+          
+          if (!response.ok) {
+            console.error(`获取 KML 内容失败: ${fileName}`);
+            continue;
+          }
+          
+          const kmlContent = await response.text();
+          console.log(`获取到 KML 内容长度: ${kmlContent.length}`);
+          
+          const parsedPolygons = parseKML(kmlContent);
+          console.log(`解析出 ${parsedPolygons.length} 个多边形`);
+          
+          if (parsedPolygons.length > 0) {
+            polygons.push(...parsedPolygons);
+          }
+        } catch (error) {
+          console.error(`处理 KML 文件出错: ${fileName}`, error);
+        }
+      }
+      
+      console.log(`总共解析出 ${polygons.length} 个多边形`);
+      setSchoolDistrictPolygons(polygons);
+    } catch (error) {
+      console.error('加载 KML 文件失败:', error);
+    } finally {
+      setIsLoadingKml(false);
+    }
+  };
+  
+  // 清除学区边界
+  const clearSchoolDistricts = useCallback(() => {
+    setShowSchoolDistrict(false);
+    setSchoolDistrictPolygons([]);
+    setSelectedKmlFiles([]);
+    setPendingKmlFiles([]);
+  }, []);
+  
+  // 处理 KML 文件选择变化
+  const handleKmlFilesChange = useCallback((files) => {
+    setPendingKmlFiles(files);
+  }, []);
+  
+  // 要显示的房源
+  const displayListings = useMemo(() => {
+    return isFiltering ? filteredListings : listings;
+  }, [isFiltering, filteredListings, listings]);
+  
+  // 地图控件
+  const renderControls = () => (
+    <div className="map-controls" style={{
+      position: 'absolute',
+      top: '10px',
+      left: '10px',
+      zIndex: 1000,
+      backgroundColor: 'white',
+      padding: '15px',
+      borderRadius: '8px',
+      boxShadow: '0 2px 10px rgba(0,0,0,0.2)',
+      width: '280px',
+      maxWidth: '90%',
+      maxHeight: '90vh',
+      overflowY: 'auto'
+    }}>
+      <h5 style={{ marginTop: 0, marginBottom: '15px', fontSize: '16px', fontWeight: 'bold' }}>地图工具</h5>
+      
+      <div style={{ marginBottom: '15px' }}>
+        <button 
+          className="btn btn-primary w-100 mb-2"
+          onClick={() => {
+            if (drawingMode === 'polygon') {
+              setDrawingMode(null);
+              if (drawingManagerRef.current) {
+                drawingManagerRef.current.setDrawingMode(null);
+              }
+            } else {
+              setDrawingMode('polygon');
+              if (drawingManagerRef.current) {
+                drawingManagerRef.current.setDrawingMode(window.google.maps.drawing.OverlayType.POLYGON);
+              }
+            }
+          }}
+        >
+          {drawingMode === 'polygon' ? '取消绘制' : '绘制边界'}
+        </button>
+        
+        {drawnPolygon && (
+          <button 
+            className="btn btn-outline-danger w-100 mb-2"
+            onClick={clearPolygon}
+          >
+            清除边界
+          </button>
+        )}
+      </div>
+      
+      <div style={{ marginBottom: '15px' }}>
+        <div className="form-check form-switch mb-2">
+          <input
+            className="form-check-input"
+            type="checkbox"
+            id="showSchoolDistrict"
+            checked={showSchoolDistrict}
+            onChange={(e) => setShowSchoolDistrict(e.target.checked)}
+          />
+          <label className="form-check-label" htmlFor="showSchoolDistrict">
+            显示学区边界
+          </label>
+        </div>
+        
+        {showSchoolDistrict && (
+          <>
+            <div className="mb-2">
+              <MultiSelectDropdown
+                label="选择学区文件"
+                options={kmlFiles}
+                selectedValues={pendingKmlFiles}
+                onChange={handleKmlFilesChange}
+              />
+            </div>
+            
+            <div className="d-flex gap-2">
+              <button 
+                className="btn btn-success flex-grow-1"
+                onClick={handleConfirmShowDistricts}
+                disabled={isLoadingKml || pendingKmlFiles.length === 0}
+              >
+                {isLoadingKml ? '加载中...' : '确认显示'}
+              </button>
+              
+              <button 
+                className="btn btn-outline-secondary flex-grow-1"
+                onClick={clearSchoolDistricts}
+                disabled={isLoadingKml}
+              >
+                清除
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+      
+      <div style={{ marginBottom: '15px' }}>
+        <div className="form-check form-switch mb-2">
+          <input
+            className="form-check-input"
+            type="checkbox"
+            id="showSchools"
+            checked={showSchools}
+            onChange={(e) => setShowSchools(e.target.checked)}
+          />
+          <label className="form-check-label" htmlFor="showSchools">
+            显示学校
+          </label>
+        </div>
+        
+        {showSchools && showSchoolFilters && (
+          <div className="school-filters mt-2 p-2" style={{ backgroundColor: '#f8f9fa', borderRadius: '4px' }}>
+            <h6 style={{ fontSize: '14px', fontWeight: 'bold', marginBottom: '10px' }}>学校过滤器</h6>
+            
+            {schoolFilterOptions.board.length > 0 && (
+              <div className="mb-2">
+                <label className="form-label" style={{ fontSize: '12px', fontWeight: 'bold' }}>教育局</label>
+                <div className="d-flex flex-wrap gap-1">
+                  {schoolFilterOptions.board.map(board => (
+                    <div key={`board-${board}`} className="form-check">
+                      <input
+                        className="form-check-input"
+                        type="checkbox"
+                        id={`board-${board}`}
+                        checked={schoolFilters.board.includes(board)}
+                        onChange={() => handleSchoolFilterChange('board', board)}
+                      />
+                      <label className="form-check-label" htmlFor={`board-${board}`} style={{ fontSize: '12px' }}>
+                        {board}
+                      </label>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            
+            {schoolFilterOptions.category.length > 0 && (
+              <div className="mb-2">
+                <label className="form-label" style={{ fontSize: '12px', fontWeight: 'bold' }}>类别</label>
+                <div className="d-flex flex-wrap gap-1">
+                  {schoolFilterOptions.category.map(category => (
+                    <div key={`category-${category}`} className="form-check">
+                      <input
+                        className="form-check-input"
+                        type="checkbox"
+                        id={`category-${category}`}
+                        checked={schoolFilters.category.includes(category)}
+                        onChange={() => handleSchoolFilterChange('category', category)}
+                      />
+                      <label className="form-check-label" htmlFor={`category-${category}`} style={{ fontSize: '12px' }}>
+                        {category}
+                      </label>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            
+            {schoolFilterOptions.type.length > 0 && (
+              <div className="mb-2">
+                <label className="form-label" style={{ fontSize: '12px', fontWeight: 'bold' }}>类型</label>
+                <div className="d-flex flex-wrap gap-1">
+                  {schoolFilterOptions.type.map(type => (
+                    <div key={`type-${type}`} className="form-check">
+                      <input
+                        className="form-check-input"
+                        type="checkbox"
+                        id={`type-${type}`}
+                        checked={schoolFilters.type.includes(type)}
+                        onChange={() => handleSchoolFilterChange('type', type)}
+                      />
+                      <label className="form-check-label" htmlFor={`type-${type}`} style={{ fontSize: '12px' }}>
+                        {type}
+                      </label>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            
+            <button 
+              className="btn btn-sm btn-outline-secondary w-100"
+              onClick={clearSchoolFilters}
+            >
+              清除过滤器
+            </button>
+          </div>
+        )}
+      </div>
+      
+      {isLoadingSchools && (
+        <div className="text-center">
+          <div className="spinner-border spinner-border-sm text-primary" role="status">
+            <span className="visually-hidden">加载中...</span>
+          </div>
+          <span className="ms-2" style={{ fontSize: '14px' }}>加载学校数据...</span>
+        </div>
+      )}
+    </div>
+  );
+  
+  // 加载错误处理
+  if (loadError) {
+    return <div>地图加载错误</div>;
+  }
+  
+  // 加载中处理
+  if (!isLoaded) {
+    return <div>加载中...</div>;
+  }
+  
+  return (
+    <>
+      <GoogleMap
+        mapContainerStyle={containerStyle}
+        center={center}
+        zoom={10}
+        options={option}
+        onLoad={handleMapLoad}
+      >
+        {renderControls()}
+        
+        {/* 绘图管理器 */}
+        <DrawingManager
+          onLoad={handleDrawingManagerLoad}
+          drawingMode={drawingMode === 'polygon' ? window.google.maps.drawing.OverlayType.POLYGON : null}
+          options={{
+            drawingControl: false,
+            polygonOptions: {
+              fillColor: '#2196F3',
+              fillOpacity: 0.3,
+              strokeColor: '#2196F3',
+              strokeWeight: 2,
+              clickable: false,
+              editable: true,
+              zIndex: 1,
+            },
+          }}
+          onPolygonComplete={handlePolygonComplete}
+        />
+        
+        {/* 已绘制的多边形 */}
+        {drawnPolygon && (
+          <Polygon
+            path={drawnPolygon.getPath().getArray()}
+            options={{
+              fillColor: '#2196F3',
+              fillOpacity: 0.3,
+              strokeColor: '#2196F3',
+              strokeWeight: 2,
+              clickable: true,
+              editable: true,
+              zIndex: 1,
+            }}
+          />
+        )}
+        
+        {/* 学区边界多边形 */}
+        {showSchoolDistrict && schoolDistrictPolygons.map((polygon, index) => (
+          <Polygon
+            key={`school-district-${index}`}
+            paths={polygon.paths}
+            options={{
+              fillColor: polygon.color || '#4CAF50',
+              fillOpacity: 0.2,
+              strokeColor: polygon.color || '#4CAF50',
+              strokeOpacity: 0.8,
+              strokeWeight: 2,
+              clickable: true,
+              zIndex: 1,
+            }}
+            onClick={() => handlePolygonClick(polygon)}
+          />
+        ))}
+        
+        {/* 学校标记 */}
+        {showSchools && filteredSchools.map((school) => {
+          if (!school.lat || !school.lng) return null;
+          
+          // 根据学校类型选择图标
+          let icon;
+          if (school.type === 'Elementary') {
+            icon = {
+              url: schoolIcons.Elementary.url,
+              scaledSize: new window.google.maps.Size(
+                schoolIcons.Elementary.scaledSize.width,
+                schoolIcons.Elementary.scaledSize.height
+              )
+            };
+          } else if (school.type === 'Secondary') {
+            icon = {
+              url: schoolIcons.Secondary.url,
+              scaledSize: new window.google.maps.Size(
+                schoolIcons.Secondary.scaledSize.width,
+                schoolIcons.Secondary.scaledSize.height
+              )
+            };
+          } else {
+            icon = {
+              url: schoolIcons.default.url,
+              scaledSize: new window.google.maps.Size(
+                schoolIcons.default.scaledSize.width,
+                schoolIcons.default.scaledSize.height
+              )
+            };
+          }
+          
+          return (
+            <Marker
+              key={`school-${school.id}`}
+              position={{
+                lat: Number(school.lat),
+                lng: Number(school.lng)
+              }}
+              icon={icon}
+              onClick={() => handleSchoolClick(school)}
+            />
+          );
+        })}
+        
+        {/* 学校信息窗口 */}
+        {selectedSchool && (
+          <InfoWindow
+            position={{
+              lat: Number(selectedSchool.lat),
+              lng: Number(selectedSchool.lng)
+            }}
+            onCloseClick={closeSchoolInfoWindow}
+          >
+            <div style={{ maxWidth: '250px' }}>
+              <h6 style={{ marginBottom: '5px', fontSize: '14px', fontWeight: 'bold' }}>
+                {selectedSchool.name}
+              </h6>
+              <p style={{ marginBottom: '5px', fontSize: '12px' }}>
+                {selectedSchool.address}
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '5px' }}>
+                {selectedSchool.board && (
+                  <span style={{ 
+                    fontSize: '11px', 
+                    padding: '2px 6px', 
+                    backgroundColor: '#007bff', 
+                    color: 'white',
+                    borderRadius: '4px'
+                  }}>
+                    {selectedSchool.board}
+                  </span>
+                )}
+                {selectedSchool.category && (
+                  <span style={{ 
+                    fontSize: '11px', 
+                    padding: '2px 6px', 
+                    backgroundColor: '#28a745', 
+                    color: 'white',
+                    borderRadius: '4px'
+                  }}>
+                    {selectedSchool.category}
+                  </span>
+                )}
+                {selectedSchool.type && (
+                  <span style={{ 
+                    fontSize: '11px', 
+                    padding: '2px 6px', 
+                    backgroundColor: '#17a2b8', 
+                    color: 'white',
+                    borderRadius: '4px'
+                  }}>
+                    {selectedSchool.type}
+                  </span>
+                )}
+              </div>
+            </div>
+          </InfoWindow>
+        )}
+        
+        {/* 房源标记 */}
+        <MarkerClusterer>
+          {(clusterer) => (
+            <>
+              {displayListings.map((marker) => {
+                if (marker.lat && marker.long && !isNaN(Number(marker.lat)) && !isNaN(Number(marker.long))) {
+                  return (
+                    <Marker
+                      key={marker.id}
+                      position={{
+                        lat: Number(marker.lat),
+                        lng: Number(marker.long),
+                      }}
+                      clusterer={clusterer}
+                      onClick={() => locationHandler(marker)}
+                    ></Marker>
+                  );
+                }
+                return null;
+              })}
+            </>
+          )}
+        </MarkerClusterer>
+        
+        {/* 房源信息窗口 */}
+        {getLocation !== null && 
+          Number(getLocation.lat) && 
+          Number(getLocation.long) && (
+          <InfoWindow
+            position={{
+              lat: Number(getLocation.lat),
+              lng: Number(getLocation.long),
+            }}
+            onCloseClick={closeCardHandler}
+          >
+            <div>
+              <div className="listing-style1">
+                <div className="list-thumb">
+                  {getLocation.image && (
+                    <Image
+                      width={382}
+                      height={248}
+                      className="w-100 h-100 cover"
+                      src={getLocation.image}
+                      alt="listings"
+                      onError={(e) => {
+                        e.target.src = "/images/listings/g1-1.jpg"; // 设置默认图片
+                        console.log("图片加载错误，使用默认图片");
+                      }}
+                    />
+                  )}
+                  <div className="sale-sticker-wrap">
+                    {!getLocation.forRent && (
+                      <div className="list-tag fz12">
+                        <span className="flaticon-electricity me-2" />
+                        FEATURED
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="list-price">
+                    {getLocation.price} / <span>mo</span>
+                  </div>
+                </div>
+                <div className="list-content">
+                  <h6 className="list-title">
+                    <Link href={`/single-v1/${getLocation.id}`}>
+                      {getLocation.title}
+                    </Link>
+                  </h6>
+                  <p className="list-text">{getLocation.location}</p>
+                  <div className="list-meta d-flex align-items-center">
+                    <a href="#">
+                      <span className="flaticon-bed" /> {getLocation.bed} bed
+                    </a>
+                    <a href="#">
+                      <span className="flaticon-shower" /> {getLocation.bath}{" "}
+                      bath
+                    </a>
+                    <a href="#">
+                      <span className="flaticon-expand" /> {getLocation.sqft} sqft
+                    </a>
+                  </div>

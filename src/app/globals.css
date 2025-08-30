@@ -1,0 +1,314 @@
+/* 性能优化 - 关键CSS */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html, body {
+  overscroll-behavior: none;
+  overscroll-behavior-y: none;
+  overscroll-behavior-x: none;
+  font-display: swap; /* 优化字体加载 */
+}
+
+/* 确保主要容器撑满视口高度 */
+#__next, .wrapper {
+  min-height: 100vh;
+}
+
+/* 移动端优化 */
+@media (max-width: 768px) {
+  body {
+    /* 优化移动端触摸滚动 */
+    -webkit-overflow-scrolling: touch;
+    /* 防止iOS Safari的回弹效果 */
+    overscroll-behavior: none;
+  }
+}
+
+/* 性能优化样式 */
+.performance-optimized {
+  /* 启用硬件加速 */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+  
+  /* 优化重绘性能 */
+  will-change: transform, opacity;
+}
+
+/* 内容可见性优化 */
+.off-screen-content {
+  content-visibility: auto;
+  contain-intrinsic-size: 500px;
+}
+
+/* 图片懒加载样式 */
+img[loading="lazy"] {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+img[loading="lazy"].loaded {
+  opacity: 1;
+}
+
+/* 图片占位符 */
+.image-placeholder {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* 关键CSS优化 */
+.critical-above-fold {
+  /* 首屏内容优化 */
+  contain: layout style paint;
+}
+
+/* 非关键内容延迟渲染 */
+.non-critical-content {
+  content-visibility: auto;
+  contain-intrinsic-size: 200px;
+}
+
+/* 优化动画性能 */
+.optimized-animation {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* 列表性能优化 */
+.optimized-list {
+  contain: layout style paint;
+}
+
+.optimized-list-item {
+  contain: layout;
+}
+
+/* 添加到您的全局样式文件中 */
+
+.filter-dropdown-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .filter-dropdown {
+    width: calc(50% - 10px);
+  }
+  
+  .filter-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-dropdown {
+    width: 100%;
+  }
+} 
+
+/* 移动端底部导航样式 */
+.mobile_bottom_nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 999;
+  display: none;
+}
+
+.mobile_bottom_nav_container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.mobile_nav_item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #777;
+  font-size: 10px;
+  padding: 5px 0;
+  width: 20%;
+  text-align: center;
+}
+
+.mobile_nav_item.active {
+  color: #443297; /* 主题色 */
+}
+
+.mobile_nav_item .nav_icon {
+  font-size: 20px;
+  margin-bottom: 3px;
+}
+
+.mobile_nav_item .nav_text {
+  margin-top: 2px;
+  font-size: 12px;
+}
+
+/* 仅在移动端显示底部导航 */
+@media (max-width: 991px) {
+  .mobile_bottom_nav {
+    display: block;
+  }
+  
+  /* 为底部导航腾出空间 */
+  body {
+    padding-bottom: 60px;
+  }
+} 
+
+/* 强制隐藏Facebook和LinkedIn登录按钮 */
+[data-testid="social-buttons-block-button-facebook"],
+[data-testid="social-buttons-block-button-linkedin"],
+.cl-socialButtonsBlockButtonFacebook,
+.cl-socialButtonsBlockButtonLinkedIn {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+/* 隐藏包含Facebook和LinkedIn的容器 */
+.cl-socialButtonsBlockButton:has([data-testid="social-buttons-block-button-facebook"]),
+.cl-socialButtonsBlockButton:has([data-testid="social-buttons-block-button-linkedin"]) {
+  display: none !important;
+}
+
+/* 更强制性的隐藏规则 */
+[class*="facebook"],
+[class*="linkedin"],
+[class*="Facebook"],
+[class*="LinkedIn"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+/* 调整Google登录按钮宽度 */
+[data-testid="social-buttons-block-button-google"],
+.cl-socialButtonsBlockButtonGoogle,
+button[data-testid*="google"],
+button[class*="google"] {
+  width: 280px !important;
+  min-width: 280px !important;
+  max-width: 280px !important;
+}
+
+/* 确保Google按钮居中显示 */
+.cl-socialButtonsBlockButton {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+/* 自定义Google按钮样式和文字 */
+[data-testid="social-buttons-block-button-google"],
+.cl-socialButtonsBlockButtonGoogle,
+button[data-testid*="google"],
+button[class*="google"] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 12px 24px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #3c4043 !important;
+  background-color: #fff !important;
+  border: 1px solid #dadce0 !important;
+  border-radius: 4px !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* 隐藏原始按钮文字 */
+[data-testid="social-buttons-block-button-google"] > *:not(svg),
+.cl-socialButtonsBlockButtonGoogle > *:not(svg),
+button[data-testid*="google"] > *:not(svg),
+button[class*="google"] > *:not(svg) {
+  opacity: 0 !important;
+  font-size: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* 添加自定义文字 */
+[data-testid="social-buttons-block-button-google"]::after,
+.cl-socialButtonsBlockButtonGoogle::after,
+button[data-testid*="google"]::after,
+button[class*="google"]::after {
+  content: "Sign in with Google" !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #3c4043 !important;
+  display: inline-block !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  white-space: nowrap !important;
+}
+
+/* 确保Google图标显示 */
+[data-testid="social-buttons-block-button-google"] svg,
+.cl-socialButtonsBlockButtonGoogle svg,
+button[data-testid*="google"] svg,
+button[class*="google"] svg {
+  width: 18px !important;
+  height: 18px !important;
+  display: block !important;
+  position: absolute !important;
+  left: 12px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 2 !important;
+}
+
+/* Blog列表页面图片优化 */
+.blog-style1.list-style .blog-img {
+  width: 200px !important;
+  height: 150px !important;
+  flex-shrink: 0 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+.blog-style1.list-style {
+  padding: 20px !important;
+  margin-bottom: 20px !important;
+  align-items: flex-start !important;
+}
+
+.blog-style1.list-style .blog-content {
+  margin-left: 20px !important;
+  padding: 0 !important;
+} 

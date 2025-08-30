@@ -1,0 +1,1945 @@
+/* 主筛选器容器 */
+.property-filters {
+  background: transparent;
+  box-shadow: none;
+  padding: 4px 0;
+  margin-bottom: 8px;
+}
+
+.filters-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 6px;
+  width: 100%;
+  overflow: visible;
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.filters-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* 统一按钮基础样式 */
+.property-filters .form-select,
+.property-filters input[type="text"],
+.property-filters .dropdown-toggle,
+.property-filters .dropdown-filter,
+.property-filters .price-filter .dropdown-toggle,
+.property-filters .more-filters-btn,
+.transaction-type-filter {
+  height: 32px;
+  border-radius: 6px;
+  font-size: 14px;
+  border: 1px solid #e0e0e0;
+  background: #fff;
+  color: #333;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+/* 统一hover效果 */
+.property-filters .form-select:hover,
+.property-filters .dropdown-toggle:hover,
+.property-filters .dropdown-filter:hover,
+.property-filters .more-filters-btn:hover {
+  background: #f5f7fa;
+  border-color: #d0d5dd;
+}
+
+/* For Sale/For Lease 按钮组 */
+.transaction-type-filter {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  min-width: 160px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #f5f7fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+}
+
+.transaction-type-filter .radio-label {
+  padding: 0 12px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: transparent;
+  color: #333;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  height: 32px;
+  font-size: 14px;
+  user-select: none;
+}
+
+.transaction-type-filter .radio-label:hover {
+  background: rgba(33, 150, 243, 0.04);
+}
+
+.transaction-type-filter .radio-label.selected,
+.transaction-type-filter .radio-label:has(input:checked) {
+  background: #2196f3;
+  color: #fff;
+}
+
+.transaction-type-filter input[type="radio"] {
+  display: none;
+}
+
+/* Active Listings 和 Sold/Leased 下拉按钮 */
+.status-filters-group {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.status-filters-group .dropdown-toggle {
+  min-width: 120px;
+  max-width: 120px;
+  padding: 0 12px;
+  justify-content: center;
+}
+
+/* Property Types 下拉按钮 */
+.property-type-filter .dropdown-toggle {
+  min-width: 120px;
+  max-width: 120px;
+  flex-shrink: 0;
+  padding: 0 10px;
+  justify-content: center;
+}
+
+/* Price 下拉按钮 */
+.price-filter {
+  position: relative;
+  min-width: 90px;
+  max-width: 90px;
+  flex-shrink: 0;
+}
+
+.price-filter .dropdown-toggle {
+  min-width: 90px;
+  max-width: 90px;
+  flex-shrink: 0;
+  padding: 0 10px;
+  justify-content: center;
+  gap: 4px;
+  height: 32px;
+}
+
+.price-filter .dropdown-toggle i {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+}
+
+/* 移除下拉箭头 */
+.price-filter .dropdown-toggle::after,
+.more-filters-btn::after {
+  display: none;
+}
+
+/* More Filters 按钮 */
+.more-filters-btn {
+  min-width: 100px;
+  max-width: 100px;
+  padding: 0 10px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 32px;
+}
+
+.more-filters-btn i {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.more-filters-btn:hover {
+  background: #f5f7fa;
+  border-color: #d0d5dd;
+}
+
+/* Clear All 按钮 */
+.clear-all-btn {
+  height: 32px;
+  padding: 0 12px;
+  min-width: 80px;
+  border: 1px solid rgba(33, 150, 243, 0.3);
+  background: rgba(33, 150, 243, 0.04);
+  color: #2196f3;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 6px;
+}
+
+.clear-all-btn i {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.clear-all-btn:hover {
+  background: rgba(33, 150, 243, 0.08);
+  border-color: rgba(33, 150, 243, 0.5);
+  text-decoration: none;
+}
+
+/* 搜索框容器 */
+.search-filter {
+  flex: 1;
+  max-width: 350px;
+  min-width: 280px;
+}
+
+/* 搜索框样式优化 */
+.search-input {
+  padding: 0 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #333;
+  width: 100%;
+  height: 32px;
+  background: #fff;
+  transition: all 0.2s ease;
+}
+
+.search-input:hover {
+  border-color: #d0d5dd;
+}
+
+.search-input:focus {
+  border-color: #2196f3;
+  box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.1);
+  outline: none;
+}
+
+/* 响应式调整 */
+@media (max-width: 1400px) {
+  .filters-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .filters-row .search-filter {
+    width: 100%;
+    max-width: none;
+    min-width: 150px !important;
+    flex: 1 1 150px !important;
+  }
+  
+  .property-filters .form-select,
+  .property-filters .dropdown-toggle,
+  .property-filters .dropdown-filter {
+    min-width: 150px !important;
+    flex: 1 1 150px !important;
+  }
+}
+
+/* 移动端额外调整 */
+@media (max-width: 768px) {
+  .filters-row .search-filter {
+    min-width: 150px !important;
+    flex: 1 1 150px !important;
+    width: 100%;
+  }
+  
+  .search-input {
+    min-width: 150px !important;
+  }
+  
+  .property-filters .form-select,
+  .property-filters .dropdown-toggle,
+  .property-filters .dropdown-filter {
+    min-width: 150px !important;
+    flex: 1 1 150px !important;
+  }
+}
+
+/* 让checkbox列表更紧凑 */
+.subtype-checkbox-list label {
+  font-size: 14px;
+  padding: 2px 0;
+  margin-bottom: 2px;
+}
+
+/* 让价格区间更紧凑 */
+.price-range-container {
+  padding: 10px 16px 12px 16px;
+  min-width: 260px;
+}
+.price-range-values {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.price-range-slider {
+  margin-top: 0;
+}
+
+/* 让主类型和子类型下拉更紧凑 */
+.property-type-cascade-filter {
+  gap: 6px !important;
+}
+
+.search-input::placeholder {
+  color: #9ca3af;
+}
+
+.suggestions-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  margin-top: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.suggestion-item {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.suggestion-item:hover {
+  background: #f3f4f6;
+}
+
+.suggestion-type {
+  color: #6b7280;
+  margin-right: 0.5rem;
+  font-size: 0.875rem;
+}
+
+/* 合同状态选择器样式 */
+.contract-status-filter {
+  display: flex;
+  gap: 2px;
+  background: #f5f5f5;
+  border-radius: 4px;
+  padding: 2px;
+  border: 1px solid #ddd;
+  min-width: 180px;
+  height: 40px;
+}
+
+.radio-label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 6px 16px;
+  border-radius: 3px;
+  transition: all 0.2s;
+  font-size: 14px;
+  color: #666;
+  background: transparent;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.radio-label:hover {
+  background: #fff;
+}
+
+.radio-input {
+  display: none;
+}
+
+.radio-text {
+  font-weight: 500;
+}
+
+.radio-text.selected {
+  color: #fff;
+}
+
+.radio-label:has(input:checked) {
+  background: #3b82f6;
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* 下拉菜单通用样式 */
+.dropdown-toggle:hover {
+  border-color: #d1d5db;
+}
+
+.dropdown-toggle::after {
+  content: '';
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid #000;
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  margin-top: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  min-width: 200px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+/* 房产类型筛选器样式 */
+.property-type-filter {
+  position: relative;
+  min-width: 250px;
+  z-index: 1000;
+}
+
+.property-type-filter .dropdown-toggle {
+  width: 100%;
+  padding: 8px 15px;
+  height: 40px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #333;
+  min-width: 130px;
+  max-width: 130px;
+}
+
+.property-type-filter .dropdown-arrow {
+  margin-left: 10px;
+  font-size: 12px;
+  color: #666;
+}
+
+.property-type-filter .dropdown-menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-top: 5px;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 1100;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 5px 0;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  min-width: 300px;
+}
+
+.property-type-filter .dropdown-item {
+  padding: 8px 15px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+  transition: background-color 0.2s;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.property-type-filter .dropdown-item:hover {
+  background: #f5f5f5;
+}
+
+.property-type-filter .dropdown-item.selected {
+  background: #e6f3ff;
+}
+
+.property-type-filter .dropdown-item input[type="checkbox"] {
+  margin-right: 10px;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.property-type-filter .dropdown-item span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 价格筛选器样式 */
+.price-filter {
+  position: relative;
+  min-width: 180px;
+}
+
+.price-filter .dropdown-toggle {
+  width: 100%;
+  padding: 8px 15px;
+  height: 40px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #333;
+  min-width: 100px;
+  max-width: 100px;
+}
+
+.price-filter .dropdown-arrow {
+  margin-left: 10px;
+  font-size: 12px;
+  color: #666;
+}
+
+.price-filter .price-range-container {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-top: 5px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  z-index: 1100;
+  min-width: 300px;
+}
+
+.price-filter .price-range-values {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.price-filter .price-range-slider {
+  position: relative;
+  height: 40px;
+  padding: 0 8px;
+}
+
+.price-filter .price-range-track {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  right: 8px;
+  height: 4px;
+  background: #e0e0e0;
+  transform: translateY(-50%);
+  border-radius: 2px;
+  z-index: 1;
+}
+
+.price-filter .price-range-progress {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #3b82f6;
+  border-radius: 2px;
+}
+
+.price-filter .range-input {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  transform: translateY(-50%);
+  -webkit-appearance: none;
+  pointer-events: auto;
+  background: transparent;
+  z-index: 1;
+}
+
+.price-filter .range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: white;
+  border: 2px solid #3b82f6;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  z-index: 2;
+}
+
+.price-filter .range-input.min {
+  z-index: 3;
+}
+
+.price-filter .range-input.max {
+  z-index: 2;
+}
+
+.price-filter .range-input:focus {
+  outline: none;
+}
+
+.price-filter .range-input::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  background: transparent;
+}
+
+.price-filter .range-input::-moz-range-track {
+  width: 100%;
+  height: 4px;
+  background: transparent;
+}
+
+.price-inputs {
+  padding: 1rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.price-input-group {
+  flex: 1;
+}
+
+.price-input-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #6b7280;
+}
+
+.price-input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.25rem;
+}
+
+.price-presets {
+  padding: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.price-presets button {
+  padding: 0.5rem 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.25rem;
+  background: #f9fafb;
+  cursor: pointer;
+}
+
+.price-presets button:hover {
+  background: #f3f4f6;
+}
+
+.price-actions {
+  padding: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* More Filters 模态框样式 */
+.more-filters-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 120px;
+  z-index: 2147483647; /* 使用最大可能的z-index值 */
+  /* 创建新的层叠上下文 */
+  isolation: isolate;
+  /* 确保在所有Google Maps元素之上 */
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 2147483646; /* 仅次于模态框 */
+  /* 确保阻止地图交互 */
+  pointer-events: auto;
+  transform: translateZ(0);
+  /* 创建新的层叠上下文 */
+  isolation: isolate;
+}
+
+.modal-content {
+  position: relative;
+  background: #fff;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 680px;
+  max-height: calc(100vh - 250px);
+  overflow-y: auto;
+  z-index: 2147483647; /* 最高优先级 */
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  margin-bottom: 50px;
+  /* 确保在Google Maps标记之上 */
+  transform: translateZ(0);
+  will-change: transform;
+  /* 创建新的层叠上下文 */
+  isolation: isolate;
+  /* 强制提升层级 */
+  position: relative;
+}
+
+.modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 1;
+}
+
+.modal-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.modal-close-btn,
+.close-btn {
+  padding: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #666;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  font-size: 18px;
+  width: 32px;
+  height: 32px;
+}
+
+.modal-close-btn:hover,
+.close-btn:hover {
+  background: #f5f5f5;
+  color: #333;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.filter-section {
+  margin-bottom: 24px;
+}
+
+.filter-section:last-child {
+  margin-bottom: 0;
+}
+
+.filter-section h4 {
+  margin: 0 0 12px 0;
+  color: #1a1a1a;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: auto;
+  scrollbar-color: rgba(79, 172, 254, 0.8) rgba(229, 231, 235, 0.8);
+  padding-right: 4px;
+}
+
+.option-btn {
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  text-align: center;
+  font-size: 14px;
+  color: #333;
+  transition: all 0.2s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.option-btn:hover {
+  border-color: #3b82f6;
+  background: #f8faff;
+}
+
+.option-btn.selected {
+  background: #3b82f6;
+  color: #fff;
+  border-color: #3b82f6;
+  font-weight: 500;
+}
+
+.modal-footer {
+  padding: 16px 20px;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+  z-index: 1;
+}
+
+.clear-btn {
+  padding: 8px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  color: #666;
+  transition: all 0.2s;
+}
+
+.clear-btn:hover {
+  background: #f5f5f5;
+  border-color: #ddd;
+}
+
+.apply-btn {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #3b82f6;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.apply-btn:hover {
+  background: #2563eb;
+}
+
+/* 滚动条样式优化 */
+.modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: rgba(229, 231, 235, 0.8);
+  border-radius: 4px;
+  border: 1px solid rgba(209, 213, 219, 0.3);
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: rgba(79, 172, 254, 0.8);
+  border-radius: 4px;
+  border: 1px solid rgba(79, 172, 254, 0.3);
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.9);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+.modal-content {
+  scrollbar-width: auto;
+  scrollbar-color: rgba(79, 172, 254, 0.8) rgba(229, 231, 235, 0.8);
+}
+
+/* 选项网格滚动条样式 */
+.options-grid::-webkit-scrollbar {
+  width: 8px;
+}
+
+.options-grid::-webkit-scrollbar-track {
+  background: rgba(229, 231, 235, 0.8);
+  border-radius: 4px;
+  border: 1px solid rgba(209, 213, 219, 0.3);
+}
+
+.options-grid::-webkit-scrollbar-thumb {
+  background: rgba(79, 172, 254, 0.8);
+  border-radius: 4px;
+  border: 1px solid rgba(79, 172, 254, 0.3);
+}
+
+.options-grid::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.9);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+@media (max-width: 768px) {
+  .more-filters-modal {
+    padding-top: 100px;
+  }
+}
+
+@media (max-width: 640px) {
+  .more-filters-modal {
+    padding-top: 80px;
+  }
+  
+  .modal-content {
+    width: 95%;
+    max-width: none;
+    max-height: calc(100vh - 150px);
+    border-radius: 8px;
+    margin: 0 auto;
+  }
+
+  .options-grid {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  }
+
+  .option-btn {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+}
+
+/* 适应现有布局的额外样式 */
+.advance-search-list .property-filters {
+  margin: 0;
+  padding: 1.5rem;
+  background: transparent;
+  box-shadow: none;
+}
+
+.advance-search-list .filters-row {
+  margin: -0.5rem;
+}
+
+.advance-search-list .filters-row > * {
+  margin: 0.5rem;
+}
+
+.advance-search-list .search-filter {
+  flex: 1 1 30px;
+}
+
+.advance-search-list .dropdown-toggle {
+  width: 100%;
+  min-width: 120px;
+}
+
+@media (max-width: 768px) {
+  .filters-row {
+    flex-direction: column;
+  }
+
+  .search-filter {
+    width: 53.33%;
+    min-width: auto;
+    max-width: none;
+  }
+
+  .search-input {
+    min-width: 100%;
+  }
+
+  .dropdown-toggle {
+    width: 100%;
+  }
+}
+
+/* 添加通用下拉过滤器样式 */
+.dropdown-filter {
+  position: relative;
+  min-width: 160px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  height: 32px;
+}
+
+.dropdown-filter .dropdown-toggle {
+  width: 100%;
+  padding: 8px 15px;
+  height: 40px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #333;
+}
+
+.dropdown-filter .dropdown-arrow {
+  margin-left: 10px;
+  font-size: 12px;
+  color: #666;
+}
+
+.dropdown-filter .dropdown-menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-top: 5px;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 1100;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 5px 0;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  min-width: 160px;
+}
+
+.dropdown-filter .dropdown-item {
+  padding: 8px 15px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+  transition: background-color 0.2s;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.dropdown-filter .dropdown-item:hover {
+  background: #f5f5f5;
+}
+
+.dropdown-filter .dropdown-item.selected {
+  background: #e6f3ff;
+}
+
+/* 新增上市过滤器特定样式 */
+.new-in-filter {
+  flex: 0 0 auto;
+}
+
+/* 上市时间过滤器特定样式 */
+.days-on-market-filter {
+  flex: 0 0 auto;
+}
+
+/* 销售周期过滤器特定样式 */
+.sold-period-filter {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 768px) {
+  .dropdown-filter {
+    min-width: 100%;
+    margin-bottom: 10px;
+  }
+}
+
+/* 添加CombinedStatusFilter的样式 */
+.combined-status-filter {
+  position: relative;
+  width: 160px;
+  flex: 0 0 160px;
+  z-index: 1010;
+}
+
+.combined-status-filter .filter-button-group {
+  display: flex;
+  height: 32px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+.combined-status-filter .status-btn {
+  flex: 1;
+  padding: 0 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #666;
+  transition: all 0.2s;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.combined-status-filter .status-btn:hover {
+  background-color: #f5f5f5;
+}
+
+.combined-status-filter .status-btn.active {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.combined-status-filter .dropdown-arrow-btn {
+  width: 32px;
+  background: transparent;
+  border: none;
+  border-left: 1px solid #ddd;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+
+.combined-status-filter .dropdown-arrow-btn:hover {
+  background-color: #f5f5f5;
+}
+
+.combined-status-filter .dropdown-menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-top: 5px;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 1100;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 5px 0;
+}
+
+.combined-status-filter .dropdown-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+}
+
+.combined-status-filter .dropdown-item:hover {
+  background-color: #f5f5f5;
+}
+
+.combined-status-filter .dropdown-item.selected {
+  background-color: #f5f5f5;
+}
+
+.combined-status-filter .option-dot {
+  color: #3b82f6;
+  margin-right: 5px;
+  font-size: 16px;
+}
+
+/* 添加SoldStatusFilter的样式 */
+.sold-status-filter {
+  position: relative;
+  width: 160px;
+  flex: 0 0 160px;
+  z-index: 1010;
+}
+
+.sold-status-filter .filter-button-group {
+  display: flex;
+  height: 32px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+.sold-status-filter .status-btn {
+  flex: 1;
+  padding: 0 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #666;
+  transition: all 0.2s;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sold-status-filter .status-btn:hover {
+  background-color: #f5f5f5;
+}
+
+.sold-status-filter .status-btn.active {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.sold-status-filter .dropdown-arrow-btn {
+  width: 32px;
+  background: transparent;
+  border: none;
+  border-left: 1px solid #ddd;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+
+.sold-status-filter .dropdown-arrow-btn:hover {
+  background-color: #f5f5f5;
+}
+
+.sold-status-filter .dropdown-menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-top: 5px;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 1100;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 5px 0;
+}
+
+.sold-status-filter .dropdown-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+}
+
+.sold-status-filter .dropdown-item:hover {
+  background-color: #f5f5f5;
+}
+
+.sold-status-filter .dropdown-item.selected {
+  background-color: #f5f5f5;
+}
+
+.sold-status-filter .option-dot {
+  color: #3b82f6;
+  margin-right: 5px;
+  font-size: 16px;
+}
+
+/* 添加status-filters-group的样式 */
+.status-filters-group {
+  display: flex;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+
+.status-filters-group .dropdown-filter {
+  flex: 1;
+}
+
+/* 增强PropertyTypeFilter样式 */
+.property-type-menu {
+  padding: 0;
+  min-width: 400px;
+}
+
+.property-type-section,
+.property-subtype-section {
+  padding: 15px;
+}
+
+.property-type-section h4,
+.property-subtype-section h4 {
+  margin: 0 0 10px 0;
+  color: #333;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.property-subtype-section {
+  border-top: 1px solid #eee;
+  background-color: #f9f9f9;
+}
+
+.main-type-options,
+.sub-type-options {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sub-type-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+}
+
+.dropdown-item.main-type {
+  padding: 8px 10px;
+  border-radius: 4px;
+}
+
+.dropdown-item.main-type input[type="radio"] {
+  margin-right: 10px;
+}
+
+.dropdown-item.sub-type {
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+.dropdown-item.sub-type input[type="checkbox"] {
+  margin-right: 8px;
+}
+
+.dropdown-item.main-type.selected {
+  background-color: #e6f3ff;
+  font-weight: 500;
+}
+
+.dropdown-item.sub-type.selected {
+  background-color: #e6f3ff;
+}
+
+@media (max-width: 768px) {
+  .property-type-menu {
+    min-width: 300px;
+  }
+  
+  .sub-type-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Bedrooms & Bathrooms 选项紧凑一行 */
+.filter-section.bedrooms .options-grid,
+.filter-section.bathrooms .options-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.filter-section.bedrooms .option-btn,
+.filter-section.bathrooms .option-btn {
+  min-width: 48px;
+  padding: 6px 0;
+  font-size: 13px;
+  border-radius: 5px;
+}
+
+/* Garage/Covered Parking & Basement 按钮变大，内容完整显示 */
+.filter-section.garage .options-grid,
+.filter-section.basement .options-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-section.garage .option-btn,
+.filter-section.basement .option-btn {
+  min-width: 120px;
+  padding: 10px 12px;
+  font-size: 15px;
+  border-radius: 6px;
+  white-space: normal;
+  text-overflow: unset;
+  overflow: visible;
+}
+
+/* More Filters 和 Clear All 按钮容器 */
+.filters-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* 新增：强制移除所有可能的间距 */
+.price-filter,
+.price-filter .dropdown-toggle,
+.filters-actions,
+.more-filters-btn,
+.clear-all-btn {
+  margin: 0 !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* 新增：确保按钮组紧密相连 */
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+}
+
+/* 滑动容器样式 */
+.filters-container {
+  position: relative;
+  width: 100%;
+  padding: 0 30px; /* 为左右箭头留出空间 */
+}
+
+/* 滑动按钮基础样式 */
+.scroll-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border: 1px solid #e0e0e0;
+  border-radius: 50%;
+  background: #fff;
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.scroll-button:hover {
+  background: #f5f5f5;
+  color: #333;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* 左右箭头位置 */
+.scroll-left {
+  left: 0;
+}
+
+.scroll-right {
+  right: 0;
+}
+
+/* 确保下拉菜单容器有足够的层级 */
+.combined-status-filter,
+.sold-status-filter {
+  position: relative;
+  z-index: 1010;
+}
+
+.combined-status-filter .dropdown-menu,
+.sold-status-filter .dropdown-menu {
+  z-index: 1100 !important;
+}
+
+/* 响应式调整 */
+@media (max-width: 1450px) {
+  .filters-container {
+    overflow-x: auto;
+    overflow-y: visible;
+    padding: 0 35px;
+  }
+  
+  .filters-row {
+    overflow-x: auto;
+    overflow-y: visible;
+    min-width: max-content;
+  }
+  
+  /* 在小屏幕上确保下拉菜单仍然可见 */
+  .combined-status-filter .dropdown-menu,
+  .sold-status-filter .dropdown-menu {
+    position: fixed !important;
+    z-index: 2000 !important;
+  }
+}
+
+/* 地图容器样式 */
+.map-container {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* 响应式布局调整 */
+@media (max-width: 1200px) {
+  .half_map_area_content {
+    padding: 15px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .property-filters {
+    margin-bottom: 15px;
+  }
+
+  .map-container {
+    margin-bottom: 15px;
+  }
+}
+
+/* 固定房源检索组件样式 */
+.property-filters-fixed {
+  position: fixed !important;
+  top: 70px !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 1000 !important;
+  background: #fff !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  border-bottom: 1px solid #e0e0e0 !important;
+  transform: translateZ(0) !important;
+  will-change: transform !important;
+  backface-visibility: hidden !important;
+  transition: none !important;
+}
+
+/* 为固定的过滤器添加容器内边距 */
+.property-filters-fixed .property-filters {
+  padding: 12px 15px !important;
+  margin: 0 !important;
+}
+
+/* 为页面内容添加顶部间距，避免被固定组件遮挡 */
+.property-filtering-with-fixed-filters {
+  padding-top: 80px !important;
+  transition: none !important;
+}
+
+/* 在移动设备上调整固定位置 */
+@media (max-width: 768px) {
+  .property-filters-fixed {
+    top: 60px !important;
+  }
+  
+  .property-filtering-with-fixed-filters {
+    padding-top: 100px !important;
+  }
+  
+  .property-filters-fixed .property-filters {
+    padding: 10px 12px !important;
+  }
+  
+  .more-filters-modal {
+    padding-top: 120px !important;
+  }
+}
+
+/* 确保固定组件在小屏幕上正常显示 */
+@media (max-width: 640px) {
+  .property-filters-fixed {
+    top: 50px !important;
+  }
+  
+  .property-filtering-with-fixed-filters {
+    padding-top: 110px !important;
+  }
+  
+  .property-filters-fixed .property-filters {
+    padding: 8px 10px !important;
+  }
+}
+
+/* 优化滚动性能 */
+.property-filters-fixed .filters-row {
+  transform: translateZ(0) !important;
+  will-change: transform !important;
+}
+
+/* 确保固定组件不会影响其他元素的动画 */
+.property-filters-fixed * {
+  transition: none !important;
+}
+
+/* 针对特定屏幕尺寸的优化 */
+@media (min-width: 1200px) {
+  .property-filters-fixed {
+    top: 80px !important;
+  }
+  
+  .property-filtering-with-fixed-filters {
+    padding-top: 90px !important;
+  }
+}
+
+/* 特殊处理：确保More Filters弹窗在Google Maps标记之上 */
+.more-filters-modal {
+  /* 使用CSS层叠上下文确保在地图之上 */
+  isolation: isolate;
+  /* 强制创建新的层叠上下文 */
+  position: fixed;
+  z-index: 2147483647;
+  /* 确保在所有Google Maps元素之上 */
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.more-filters-modal .modal-content {
+  /* 创建新的层叠上下文 */
+  position: relative;
+  isolation: isolate;
+  z-index: 2147483647;
+}
+
+/* 覆盖Google Maps的默认z-index */
+.more-filters-modal,
+.more-filters-modal * {
+  /* 确保所有子元素都有正确的z-index */
+  z-index: inherit;
+}
+
+/* 特殊处理Google Maps的OverlayView */
+.more-filters-modal {
+  /* 使用CSS层叠上下文确保在地图之上 */
+  isolation: isolate;
+  /* 强制创建新的层叠上下文 */
+  position: fixed;
+  z-index: 2147483647;
+  /* 确保在所有Google Maps元素之上 */
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* 大屏幕时固定地图位置 */
+@media (min-width: 1200px) {
+  /* 固定地图容器样式 */
+  .fixed-map-container .half_map_area.map-canvas.half_style {
+    position: fixed !important;
+    top: 90px !important;
+    left: 41.666667% !important; /* 从col-xl-5后开始 */
+    right: 0 !important;
+    bottom: 0 !important;
+    width: auto !important;
+    height: calc(100vh - 90px) !important;
+    z-index: 10 !important;
+    margin-left: 15px !important; /* Bootstrap的gutter */
+    margin-right: 15px !important;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  /* 隐藏原有的地图容器，但保持布局 */
+  .property-filtering-with-fixed-filters .col-xl-7 .half_map_area {
+    visibility: hidden !important;
+  }
+  
+  /* 房源列表容器保持原有宽度和滚动 */
+  .property-filtering-with-fixed-filters .col-xl-5 {
+    min-height: calc(100vh - 90px);
+    overflow-y: auto;
+  }
+  
+  /* 为房源列表添加底部间距 */
+  .property-filtering-with-fixed-filters .col-xl-5 .half_map_area_content {
+    padding-bottom: 50px;
+  }
+}
+
+/* 中等屏幕时保持原有布局 */
+@media (max-width: 1199px) {
+  .half_map_area.map-canvas.half_style {
+    position: relative !important;
+    height: 400px !important;
+  }
+  
+  /* 确保小屏幕时显示原有地图容器 */
+  .property-filtering-with-fixed-filters .col-xl-7 .half_map_area {
+    visibility: visible !important;
+  }
+  
+  /* 隐藏固定地图容器 */
+  .fixed-map-container {
+    display: none !important;
+  }
+  
+  /* 重置房源列表容器 */
+  .property-filtering-with-fixed-filters .col-xl-5 {
+    min-height: auto !important;
+    overflow-y: visible !important;
+  }
+}
+
+/* 地图全屏模式样式 */
+@media (min-width: 1200px) {
+  /* 全屏地图容器 */
+  .map-fullscreen .half_map_area.map-canvas.half_style {
+    position: fixed !important;
+    top: 90px !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: calc(100vh - 90px) !important;
+    z-index: 1000 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+  
+  /* 全屏时隐藏房源列表 */
+  .map-fullscreen .property-list-hidden {
+    display: none !important;
+  }
+}
+
+/* 全屏切换按钮样式 */
+.map-toggle-btn {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  z-index: 1000;
+  width: 40px;
+  height: 40px;
+  border-radius: 0 50% 50% 0;
+  border: none;
+  background-color: white;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  color: #333;
+}
+
+.map-toggle-btn:hover {
+  background-color: #f8f9fa;
+  transform: translateY(-50%) translateX(5px);
+  box-shadow: 3px 0 15px rgba(0,0,0,0.3);
+}
+
+.map-toggle-btn:active {
+  transform: translateY(-50%) translateX(2px);
+}
+
+/* 确保按钮在所有地图元素之上，但在More Filters模态框之下 */
+.map-toggle-btn {
+  z-index: 1001 !important;
+}
+
+/* 当More Filters模态框打开时，降低地图切换按钮的z-index */
+.more-filters-modal ~ .map-toggle-btn,
+.more-filters-modal ~ * .map-toggle-btn,
+body:has(.more-filters-modal) .map-toggle-btn {
+  z-index: 1 !important;
+}
+
+/* 新的Tab筛选组件样式 */
+.property-tab-filter {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  height: 32px;
+}
+
+.property-tab-filter .status-btn {
+  min-width: 120px;
+  justify-content: space-between;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.property-tab-filter .filter-button-group {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+.property-tab-filter .dropdown-arrow-btn {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  border-left: 1px solid #ddd;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 时间筛选组件样式 */
+.time-filter {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  height: 32px;
+}
+
+.time-filter .status-btn {
+  min-width: 140px;
+  justify-content: space-between;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.time-filter .filter-button-group {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+.time-filter .dropdown-arrow-btn {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  border-left: 1px solid #ddd;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 响应式调整 */
+@media (max-width: 1400px) {
+  .property-tab-filter .status-btn {
+    min-width: 100px;
+  }
+  
+  .time-filter .status-btn {
+    min-width: 120px;
+  }
+}
+
+@media (max-width: 768px) {
+  .property-tab-filter .status-btn {
+    min-width: 90px;
+  }
+  
+  .time-filter .status-btn {
+    min-width: 100px;
+  }
+  
+  /* 小屏幕时确保所有筛选组件垂直对齐 */
+  .property-tab-filter,
+  .time-filter {
+    display: flex;
+    align-items: center;
+    height: 32px;
+  }
+  
+  .property-tab-filter .filter-button-group,
+  .time-filter .filter-button-group {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #fff;
+  }
+  
+  .property-tab-filter .status-btn,
+  .time-filter .status-btn {
+    flex: 1;
+    padding: 0 12px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: #666;
+    transition: all 0.2s;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    line-height: 1;
+    justify-content: space-between;
+  }
+  
+  .property-tab-filter .dropdown-arrow-btn,
+  .time-filter .dropdown-arrow-btn {
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    border-left: 1px solid #ddd;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+} 

@@ -1,0 +1,128 @@
+/* 价格过滤器容器 */
+.price-filter {
+  position: relative;
+}
+
+/* 滑块轨道样式 */
+.price-range-track {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  right: 8px;
+  height: 4px;
+  background: #e0e0e0;
+  transform: translateY(-50%);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 滑块进度条样式 */
+.price-range-progress {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #3b82f6;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 滑块输入框基础样式 */
+.range-input {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  transform: translateY(-50%);
+  -webkit-appearance: none;
+  background: transparent;
+  z-index: 2;
+}
+
+/* 滑块样式 */
+.range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: white;
+  border: 2px solid #3b82f6;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 3;
+}
+
+/* 最小值滑块特殊样式 */
+.range-input.min {
+  z-index: 3;
+}
+
+/* 最大值滑块特殊样式 */
+.range-input.max {
+  z-index: 2;
+}
+
+/* 滑块容器样式 */
+.price-range-slider {
+  position: relative;
+  height: 40px;
+  padding: 0 8px;
+  margin: 20px 0;
+}
+
+/* 价格显示样式 */
+.price-range-values {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  font-size: 14px;
+  color: #333;
+}
+
+/* 下拉菜单容器样式 */
+.price-range-container {
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* 滑块轨道样式 */
+.range-input::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  background: transparent;
+  border: none;
+  border-radius: 2px;
+}
+
+/* Firefox 支持 */
+.range-input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: white;
+  border: 2px solid #3b82f6;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.range-input::-moz-range-track {
+  width: 100%;
+  height: 4px;
+  background: transparent;
+  border: none;
+  border-radius: 2px;
+}
+
+/* 禁用超出范围的滑块移动 */
+.range-input.min[value="2500000"]::-webkit-slider-thumb {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.range-input.max[value="2500000"]::-webkit-slider-thumb {
+  pointer-events: none;
+  opacity: 0.5;
+} 

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document id="root_doc">
+<Schema name="ocsb_dr_f_j_mcdonald_ces_eng" id="ocsb_dr_f_j_mcdonald_ces_eng">
+	<SimpleField name="descriptio" type="string"></SimpleField>
+	<SimpleField name="timestamp" type="string"></SimpleField>
+	<SimpleField name="begin" type="string"></SimpleField>
+	<SimpleField name="end" type="string"></SimpleField>
+	<SimpleField name="altitudeMo" type="string"></SimpleField>
+	<SimpleField name="tessellate" type="float"></SimpleField>
+	<SimpleField name="extrude" type="float"></SimpleField>
+	<SimpleField name="visibility" type="float"></SimpleField>
+	<SimpleField name="drawOrder" type="float"></SimpleField>
+	<SimpleField name="icon" type="string"></SimpleField>
+	<SimpleField name="Id" type="float"></SimpleField>
+	<SimpleField name="layer" type="string"></SimpleField>
+	<SimpleField name="path" type="string"></SimpleField>
+</Schema>
+<Folder><name>ocsb_dr_f_j_mcdonald_ces_eng</name>
+  <Placemark>
+	<name>Ocsb_Dr_F_J_Mcdonald_CES_Eng</name>
+	<Style><LineStyle><color>ff0000ff</color></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+	<ExtendedData><SchemaData schemaUrl="#ocsb_dr_f_j_mcdonald_ces_eng">
+		<SimpleData name="descriptio">&lt;html xmlns:fo=&quot;http://www.w3.org/1999/XSL/Format&quot; xmlns:msxsl=&quot;urn:schemas-microsoft-com:xslt&quot;&gt;
+
+&lt;head&gt;
+
+&lt;META http-equiv=&quot;Content-Type&quot; content=&quot;text/html&quot;&gt;
+
+&lt;meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=UTF-8&quot;&gt;
+
+&lt;/head&gt;
+
+&lt;body style=&quot;mar</SimpleData>
+		<SimpleData name="altitudeMo">clampToGround</SimpleData>
+		<SimpleData name="tessellate">-1</SimpleData>
+		<SimpleData name="extrude">0</SimpleData>
+		<SimpleData name="visibility">-1</SimpleData>
+		<SimpleData name="drawOrder">0</SimpleData>
+		<SimpleData name="Id">0</SimpleData>
+		<SimpleData name="layer">Ocsb_Dr_F_J_Mcdonald_CES_Eng — temp_layer_Ocsb_Dr_F_J_Mcdonald_CES_Eng</SimpleData>
+		<SimpleData name="path">C:/QW/企业微信/0学区/0学区数据/0学区数据/20250113-2/Ocsb_Dr_F_J_Mcdonald_CES_Eng.kmz|layername=temp_layer_Ocsb_Dr_F_J_Mcdonald_CES_Eng|geometrytype=Polygon25D</SimpleData>
+	</SchemaData></ExtendedData>
+      <MultiGeometry><Polygon><outerBoundaryIs><LinearRing><coordinates>-75.802794693,45.3697302520001,0 -75.8059231859874,45.3737310393952,0 -75.8002903329263,45.3756071547147,0 -75.7905785173036,45.3775855361712,0 -75.7875192953825,45.3771762215487,0 -75.784693005,45.374271842,0 -75.785586681,45.3733101240001,0 -75.785586681,45.372281602,0 -75.785187379,45.371480143,0 -75.783875387,45.370331365,0 -75.783209884,45.36944973,0 -75.7868606439999,45.3669650460001,0 -75.7883247509999,45.36530853,0 -75.7904923899999,45.362636627,0 -75.7919945259999,45.361273908,0 -75.7919564979999,45.36077958,0 -75.8014446719999,45.350117082,0 -75.804315843,45.355314967,0 -75.807301101,45.3540456040001,0 -75.808613093,45.356437326,0 -75.8091280851429,45.3579009708707,0 -75.8090066874476,45.3616883084743,0 -75.8067729698544,45.3629677571311,0 -75.8054133156672,45.3634283515644,0 -75.8090552465257,45.3647589366406,0 -75.8073556787918,45.3667888715269,0 -75.802794693,45.3697302520001,0</coordinates></LinearRing></outerBoundaryIs></Polygon></MultiGeometry>
+  </Placemark>
+</Folder>
+</Document></kml>

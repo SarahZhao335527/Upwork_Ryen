@@ -1,0 +1,818 @@
+/* ========================================
+   Custom Header Styles - RedaHomes
+   ======================================== */
+
+// Header Variables
+$primary-blue: #0061DF;
+$secondary-blue: #4A90E2;
+$text-dark: #2C3E50;
+$text-light: #6C757D;
+$white: #FFFFFF;
+$shadow-light: rgba(0, 0, 0, 0.08);
+$shadow-medium: rgba(0, 97, 223, 0.15);
+
+// Header Main Container
+.header-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg, $white 0%, #F8FAFE 100%);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 97, 223, 0.1);
+  transition: all 0.3s ease;
+
+  &.sticky {
+    box-shadow: 0 4px 20px $shadow-light;
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 0 2rem; // 缩小左右内边距从2.5rem到2rem
+    
+    @media (max-width: 768px) {
+      padding: 0 0.75rem; // 缩小左右内边距从1rem到0.75rem
+    }
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 70px; // 缩小最小高度从75px到70px
+    position: relative;
+    
+    @media (max-width: 768px) {
+      min-height: 60px; // 缩小最小高度从65px到60px
+    }
+  }
+}
+
+// Logo Styles
+.logos {
+  .header-logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: $primary-blue;
+    text-decoration: none;
+    position: relative;
+    transition: all 0.3s ease;
+    
+    @media (max-width: 768px) {
+      font-size: 24px;
+    }
+    
+    .title {
+      display: inline-block;
+      background: linear-gradient(135deg, $primary-blue 0%, $secondary-blue 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, $primary-blue, $secondary-blue);
+        transition: width 0.3s ease;
+      }
+    }
+
+    &:hover {
+      transform: translateY(-1px);
+      
+      .title::after {
+        width: 100%;
+      }
+    }
+  }
+}
+
+// Notification Wrapper
+.notification-wrapper {
+  margin-left: 1rem; // 缩小左边距从1.5rem到1rem
+  
+  @media (max-width: 768px) {
+    margin-left: 0.5rem; // 缩小左边距从0.75rem到0.5rem
+  }
+  
+  @media (max-width: 480px) {
+    display: none; // 在很小的屏幕上隐藏通知
+  }
+}
+
+// Scrolling Notification Styles
+.scrolling-notification {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(0, 97, 223, 0.1) 0%, rgba(74, 144, 226, 0.08) 100%);
+  border: 1px solid rgba(0, 97, 223, 0.2);
+  border-radius: 12px;
+  padding: 6px 12px; // 缩小内边距从8px 16px到6px 12px
+  min-width: 300px;
+  max-width: 500px;
+  height: 40px; // 缩小高度从45px到40px
+  position: relative;
+  overflow: hidden;
+  
+  @media (max-width: 768px) {
+    min-width: 200px;
+    max-width: 300px;
+    height: 35px; // 缩小高度从40px到35px
+    padding: 4px 8px; // 缩小内边距从6px 12px到4px 8px
+  }
+  
+  @media (max-width: 480px) {
+    display: none;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: shimmer 2s infinite;
+  }
+
+  .notification-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $text-dark;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    
+    @media (max-width: 768px) {
+      font-size: 0.8rem;
+      gap: 6px;
+    }
+
+    .notification-icon {
+      color: $primary-blue;
+      font-size: 1rem;
+      flex-shrink: 0;
+      
+      @media (max-width: 768px) {
+        font-size: 0.9rem;
+      }
+    }
+
+    .notification-content {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
+
+// Desktop Menu Styles - 优化响应式设计
+.desktop-menu {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  
+  @media (max-width: 1399px) {
+    display: none !important;
+  }
+  
+  @media (max-width: 1200px) {
+    gap: 1rem;
+  }
+}
+
+// 独立的语言切换区域样式 - 优化移动端显示
+.language-switch-area {
+  display: flex !important;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: 0.5rem; // 缩小左边距从1rem到0.5rem
+  
+  @media (max-width: 1399px) {
+    margin-left: 0.25rem; // 缩小左边距从0.5rem到0.25rem
+  }
+  
+  @media (max-width: 768px) {
+    margin-left: 0.15rem; // 缩小左边距从0.25rem到0.15rem
+  }
+}
+
+// 美化语言切换按钮
+.lang-switch-container {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  
+  &:hover {
+    transform: translateY(-2px);
+    
+    .lang-switch-wrapper {
+      border-color: rgba($primary-blue, 0.4);
+      box-shadow: 0 6px 20px rgba($primary-blue, 0.2);
+      background: linear-gradient(135deg, rgba($primary-blue, 0.12), rgba($secondary-blue, 0.12));
+      
+      .lang-option {
+        &:not(.active) {
+          color: $primary-blue;
+          background: rgba($primary-blue, 0.15);
+        }
+      }
+    }
+    
+    &::after {
+      content: '点击切换语言';
+      position: absolute;
+      bottom: -35px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      white-space: nowrap;
+      z-index: 1001;
+      opacity: 1;
+      pointer-events: none;
+    }
+  }
+  
+  &::after {
+    content: '点击切换语言';
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 1001;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  
+  .lang-switch-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem; // 缩小间距从0.5rem到0.3rem
+    background: linear-gradient(135deg, rgba($primary-blue, 0.08), rgba($secondary-blue, 0.08));
+    border: 1.5px solid rgba($primary-blue, 0.2); // 缩小边框从2px到1.5px
+    border-radius: 20px; // 缩小圆角从25px到20px
+    padding: 0.25rem 0.6rem; // 进一步缩小内边距从0.4rem 0.8rem到0.25rem 0.6rem
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px; // 缩小字体从14px到13px
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    
+    @media (max-width: 768px) {
+      padding: 0.2rem 0.5rem; // 进一步缩小内边距从0.3rem 0.6rem到0.2rem 0.5rem
+      font-size: 12px; // 缩小字体从13px到12px
+    }
+    
+    @media (max-width: 480px) {
+      padding: 0.15rem 0.4rem; // 进一步缩小内边距从0.25rem 0.5rem到0.15rem 0.4rem
+      font-size: 11px; // 缩小字体从12px到11px
+    }
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba($primary-blue, 0.05), rgba($secondary-blue, 0.05));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-radius: 25px;
+    }
+    
+    &:hover::before {
+      opacity: 1;
+    }
+    
+    .lang-option {
+      position: relative;
+      z-index: 2;
+      color: $text-dark;
+      transition: all 0.3s ease;
+      padding: 0.2rem 0.4rem; // 缩小内边距从0.3rem 0.6rem到0.2rem 0.4rem
+      border-radius: 12px; // 缩小圆角从15px到12px
+      font-size: 12px; // 缩小字体从13px到12px
+      letter-spacing: 0.3px; // 缩小字间距从0.5px到0.3px
+      font-weight: 600;
+      cursor: pointer;
+      
+      @media (max-width: 768px) {
+        padding: 0.15rem 0.3rem; // 缩小内边距从0.25rem 0.5rem到0.15rem 0.3rem
+        font-size: 11px; // 缩小字体从12px到11px
+      }
+      
+      @media (max-width: 480px) {
+        padding: 0.1rem 0.25rem; // 缩小内边距从0.2rem 0.4rem到0.1rem 0.25rem
+        font-size: 10px; // 缩小字体从11px到10px
+      }
+      
+      &.active {
+        color: $white;
+        background: linear-gradient(135deg, $primary-blue, $secondary-blue);
+        box-shadow: 0 3px 10px rgba($primary-blue, 0.4);
+        transform: scale(1.05);
+        font-weight: 700;
+      }
+      
+      &:not(.active):hover {
+        color: $primary-blue;
+        background: rgba($primary-blue, 0.15);
+        transform: scale(1.02);
+      }
+    }
+    
+    .lang-divider {
+      color: rgba($text-dark, 0.4);
+      font-weight: 400;
+      font-size: 11px; // 缩小字体从12px到11px
+      position: relative;
+      z-index: 2;
+      margin: 0 0.15rem; // 缩小边距从0.2rem到0.15rem
+      
+      @media (max-width: 768px) {
+        font-size: 10px; // 缩小字体从11px到10px
+      }
+      
+      @media (max-width: 480px) {
+        font-size: 9px; // 缩小字体从10px到9px
+      }
+    }
+  }
+  
+  &:hover .lang-switch-wrapper {
+    border-color: rgba($primary-blue, 0.4);
+    box-shadow: 0 4px 15px rgba($primary-blue, 0.25);
+  }
+}
+
+// Main Menu Styles - 优化移动端显示
+.ace-responsive-menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem; // 缩小间距从2rem到1rem
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  
+  @media (max-width: 1200px) {
+    gap: 0.75rem; // 缩小间距从1.5rem到0.75rem
+  }
+  
+  // 在中等屏幕尺寸下完全隐藏，避免折叠问题
+  @media (max-width: 1399px) {
+    display: none !important;
+  }
+
+  li {
+    position: relative;
+    
+    .list-item {
+      display: flex;
+      align-items: center;
+      padding: 6px 12px; // 缩小内边距从8px 16px到6px 12px
+      color: $text-dark;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      position: relative;
+      
+      @media (max-width: 1200px) {
+        padding: 4px 8px; // 缩小内边距从6px 12px到4px 8px
+        font-size: 0.9rem;
+      }
+
+      &:hover {
+        color: $primary-blue;
+        background: rgba(0, 97, 223, 0.08);
+        transform: translateY(-1px);
+      }
+
+      .title {
+        position: relative;
+        
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: -2px;
+          left: 0;
+          width: 0;
+          height: 2px;
+          background: $primary-blue;
+          transition: width 0.3s ease;
+        }
+      }
+
+      &:hover .title::after {
+        width: 100%;
+      }
+    }
+
+    &.active .list-item {
+      color: $primary-blue;
+      background: rgba(0, 97, 223, 0.1);
+    }
+  }
+}
+
+// My Searches Button - 优化移动端显示
+.my-searches-button {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem; // 缩小间距从0.5rem到0.3rem
+  padding: 4px 8px; // 进一步缩小内边距从6px 12px到4px 8px
+  background: linear-gradient(135deg, $primary-blue 0%, $secondary-blue 100%);
+  color: $white;
+  border: none;
+  border-radius: 6px; // 缩小圆角从8px到6px
+  font-weight: 600;
+  font-size: 0.85rem; // 缩小字体从0.9rem到0.85rem
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 97, 223, 0.2);
+  
+  @media (max-width: 1200px) {
+    padding: 3px 6px; // 进一步缩小内边距从4px 8px到3px 6px
+    font-size: 0.8rem; // 缩小字体从0.85rem到0.8rem
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 97, 223, 0.3);
+    color: $white;
+    text-decoration: none;
+  }
+
+  .button-icon {
+    font-size: 0.9rem; // 缩小图标从1rem到0.9rem
+    
+    @media (max-width: 1200px) {
+      font-size: 0.8rem; // 缩小图标从0.9rem到0.8rem
+    }
+  }
+}
+
+// Clerk Auth Section - 优化移动端显示
+.clerk-section {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem; // 缩小间距从0.5rem到0.3rem
+  
+  @media (max-width: 1200px) {
+    gap: 0.15rem; // 缩小间距从0.25rem到0.15rem
+  }
+  
+  // 美化Sign In按钮
+  .clerk-login-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px; // 进一步缩小内边距从8px 16px到6px 12px
+    background: linear-gradient(135deg, rgba($primary-blue, 0.1) 0%, rgba($secondary-blue, 0.08) 100%);
+    border: 1.5px solid rgba($primary-blue, 0.3); // 缩小边框从2px到1.5px
+    border-radius: 10px; // 缩小圆角从12px到10px
+    color: $primary-blue;
+    font-weight: 600;
+    font-size: 13px; // 缩小字体从14px到13px
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    min-width: 80px; // 进一步缩小最小宽度从90px到80px
+    height: 34px; // 进一步缩小高度从38px到34px
+    
+    @media (max-width: 1200px) {
+      padding: 4px 8px; // 进一步缩小内边距从6px 12px到4px 8px
+      font-size: 12px; // 缩小字体从13px到12px
+      min-width: 70px; // 进一步缩小最小宽度从80px到70px
+      height: 30px; // 进一步缩小高度从34px到30px
+    }
+    
+    @media (max-width: 768px) {
+      padding: 3px 6px; // 进一步缩小内边距从4px 8px到3px 6px
+      font-size: 11px; // 缩小字体从12px到11px
+      min-width: 60px; // 进一步缩小最小宽度从70px到60px
+      height: 28px; // 进一步缩小高度从32px到28px
+    }
+    
+    // 悬停效果
+    &:hover {
+      background: linear-gradient(135deg, $primary-blue 0%, $secondary-blue 100%);
+      border-color: $primary-blue;
+      color: $white;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba($primary-blue, 0.3);
+      
+      .login-text {
+        color: $white;
+      }
+      
+      &::before {
+        opacity: 1;
+      }
+    }
+    
+    // 点击效果
+    &:active {
+      transform: translateY(0);
+      box-shadow: 0 3px 10px rgba($primary-blue, 0.2);
+    }
+    
+    // 背景动画效果
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+      opacity: 0;
+    }
+    
+    &:hover::before {
+      left: 100%;
+    }
+    
+    // 文字样式
+    .login-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: color 0.3s ease;
+      color: inherit;
+      
+      // 在移动端显示为单行
+      @media (max-width: 768px) {
+        flex-direction: row;
+        gap: 2px;
+      }
+    }
+    
+    // 禁用状态
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      
+      &:hover {
+        transform: none;
+        box-shadow: none;
+        background: linear-gradient(135deg, rgba($primary-blue, 0.1) 0%, rgba($secondary-blue, 0.08) 100%);
+        border-color: rgba($primary-blue, 0.3);
+        color: $primary-blue;
+      }
+    }
+  }
+  
+  // 移动端特殊样式
+  &.mobile-clerk {
+    .clerk-login-btn {
+      padding: 6px 10px;
+      font-size: 11px;
+      min-width: 70px;
+      height: 32px;
+      border-radius: 8px;
+      
+      .login-text {
+        flex-direction: row;
+        gap: 1px;
+      }
+    }
+  }
+}
+
+// 移动端优化 - 确保header在移动端更紧凑
+@media (max-width: 768px) {
+  .header-nav {
+    .container {
+      padding: 0 1rem;
+    }
+    
+    .row {
+      min-height: 60px;
+      gap: 0.5rem;
+    }
+  }
+  
+  .logos .header-logo {
+    font-size: 22px;
+  }
+  
+  .language-switch-area {
+    margin-left: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-nav {
+    .container {
+      padding: 0 0.75rem;
+    }
+    
+    .row {
+      min-height: 55px;
+    }
+  }
+  
+  .logos .header-logo {
+    font-size: 20px;
+  }
+  
+  .language-switch-area {
+    margin-left: 0.25rem;
+  }
+}
+
+// 确保移动端菜单完全隐藏，避免遮挡
+@media (max-width: 1399px) {
+  .desktop-menu {
+    display: none !important;
+  }
+  
+  .mobilie_header_nav .mobile-menu {
+    display: none !important;
+  }
+  
+  // 确保所有菜单相关元素都隐藏
+  .ace-responsive-menu,
+  .desktop-menu,
+  .mobilie_header_nav .mobile-menu,
+  .main-menu {
+    display: none !important;
+  }
+  
+  // 强制隐藏所有可能的菜单容器
+  .col-auto .d-flex.align-items-center.gap-2 {
+    display: none !important;
+  }
+  
+  // 确保header右侧区域只显示语言切换
+  .col-auto .d-flex.align-items-center.gap-3 {
+    justify-content: flex-end !important;
+  }
+}
+
+// 为底部导航腾出空间
+@media (max-width: 1399px) {
+  body {
+    padding-bottom: 70px;
+  }
+}
+
+// 添加适当的顶部间距
+.property-filtering-section,
+section.p-0.bgc-f7,
+section.p-0 {
+  padding-top: 75px !important;
+  
+  @media (max-width: 768px) {
+    padding-top: 65px !important;
+  }
+  
+  @media (max-width: 480px) {
+    padding-top: 60px !important;
+  }
+}
+
+// 动画效果
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// 响应式优化 - 确保在不同屏幕尺寸下都有良好的显示效果
+@media (max-width: 1200px) {
+  .header-nav .row {
+    justify-content: space-between;
+  }
+  
+  .notification-wrapper {
+    margin-left: 1rem;
+  }
+}
+
+// 缩小header右侧元素的间距
+.col-auto .d-flex.align-items-center.gap-3 {
+  gap: 0.5rem !important; // 缩小间距从默认的1rem到0.5rem
+}
+
+// 中等屏幕尺寸优化 - 确保菜单不会折叠
+@media (max-width: 1400px) and (min-width: 1200px) {
+  .ace-responsive-menu {
+    display: none !important;
+  }
+  
+  .desktop-menu {
+    display: none !important;
+  }
+  
+  .mobilie_header_nav .mobile-menu {
+    display: none !important;
+  }
+  
+  // 强制隐藏所有可能的菜单容器
+  .col-auto .d-flex.align-items-center.gap-2 {
+    display: none !important;
+  }
+  
+  // 确保header右侧区域只显示语言切换
+  .col-auto .d-flex.align-items-center.gap-3 {
+    justify-content: flex-end !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .scrolling-notification {
+    min-width: 250px;
+    max-width: 350px;
+    height: 40px;
+    padding: 6px 12px;
+    
+    .notification-text {
+      font-size: 0.8rem;
+      gap: 4px;
+    }
+  }
+}
+
+// 确保在小屏幕上header不会过于拥挤
+@media (max-width: 600px) {
+  .header-nav {
+    .container {
+      padding: 0 0.5rem;
+    }
+    
+    .row {
+      min-height: 55px;
+    }
+  }
+  
+  .logos .header-logo {
+    font-size: 18px;
+  }
+  
+  .language-switch-area {
+    margin-left: 0.25rem;
+  }
+} 

@@ -1,0 +1,7 @@
+.blog-style1 .blog-content .title a {
+  color: #225FBF; /* 您期望的蓝色 */
+}
+
+.blog-style1 .blog-content .title a:hover {
+  color: #1a4a99; /* 悬停时的深蓝色 */
+} 

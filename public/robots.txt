@@ -1,0 +1,39 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://redahomes.ca/sitemap.xml
+
+# Disallow admin and API routes
+Disallow: /admin/
+Disallow: /api/
+Disallow: /_next/
+Disallow: /static/
+
+# Disallow test and debug pages
+Disallow: /test-*/
+Disallow: /debug-*/
+Disallow: /showdatabase/
+Disallow: /showkml/
+Disallow: /email/
+Disallow: /register/
+Disallow: /sso-callback/
+Disallow: /my-searches/
+Disallow: /properties/
+Disallow: /property-locations/
+
+# Allow important pages
+Allow: /blog/
+Allow: /contact/
+Allow: /about/
+Allow: /single-v3/
+Allow: /map-v*/
+Allow: /home-v*/
+Allow: /(home)/
+Allow: /(blog)/
+Allow: /(listing)/
+Allow: /(pages)/
+Allow: /(property)/
+
+# Crawl-delay for better server performance
+Crawl-delay: 1 
